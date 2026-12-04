@@ -1,0 +1,1585 @@
+@import './variables.css';
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif
+}
+
+button,
+a {
+    font: inherit
+}
+
+a {
+    color: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .35
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px
+}
+
+button {
+    -webkit-tap-highlight-color: transparent
+}
+
+.skip-link {
+    position: fixed;
+    top: -80px;
+    left: 24px;
+    z-index: 200000;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 12px
+}
+
+.skip-link:focus {
+    top: 12px
+}
+
+.route-page {
+    padding: 0 !important;
+    width: 100%;
+    height: 100%
+}
+
+.tour-stage,
+.location-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg)
+}
+
+.tour-stage:fullscreen {
+    width: 100vw;
+    height: 100dvh
+}
+
+.tour-canvas,
+.tour-image-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+.tour-canvas {
+    display: block;
+    cursor: grab;
+    touch-action: none
+}
+
+.tour-canvas:active {
+    cursor: grabbing
+}
+
+.tour-image-stage {
+    background: radial-gradient(ellipse at 60% 42%, #294b5a 0%, #172c40 35%, #0c1726 80%)
+}
+
+.tour-scene-image {
+    display: block;
+    object-fit: cover;
+    max-width: none;
+    max-height: none
+}
+
+.is-plan .tour-scene-image {
+    object-fit: contain;
+    padding: 90px 100px 125px
+}
+
+.tour-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #07111dd9, transparent 28%, transparent 60%, #07111ddd), linear-gradient(90deg, #07111d99, transparent 45%)
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .23em;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.7
+}
+
+.tour-brand-bar {
+    position: fixed;
+    top: max(28px, env(safe-area-inset-top));
+    left: 36px;
+    right: 36px;
+    z-index: 100005;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none
+}
+
+.tour-brand {
+    display: flex;
+    gap: 12px;
+    text-decoration: none;
+    align-items: center;
+    pointer-events: auto;
+    text-shadow: 0 2px 16px #0008
+}
+
+.tour-brand strong {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -.1em;
+    line-height: 1;
+    padding-right: 15px;
+    border-right: 1px solid #ffffff40
+}
+
+.tour-brand>span {
+    font-size: 16px;
+    letter-spacing: .28em
+}
+
+.tour-brand small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: .16em;
+    margin-top: 5px;
+    color: var(--muted)
+}
+
+.tour-live {
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    display: flex;
+    gap: 9px;
+    align-items: center
+}
+
+.tour-live i {
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px #65c4b566
+}
+
+.tour-heading {
+    position: absolute;
+    top: clamp(120px, 17vh, 190px);
+    left: 36px;
+    z-index: 2;
+    pointer-events: none;
+    max-width: 450px;
+    text-shadow: 0 2px 28px #0005
+}
+
+.tour-heading h1 {
+    font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 68px);
+    line-height: 1.06;
+    letter-spacing: -.055em;
+    margin: 12px 0 18px
+}
+
+.tour-subtitle {
+    font-size: 12px;
+    letter-spacing: .03em;
+    color: var(--muted);
+    line-height: 1.7
+}
+
+.tour-tools {
+    position: absolute;
+    right: 36px;
+    top: 116px;
+    display: flex;
+    gap: 6px;
+    z-index: 3
+}
+
+.tour-tools button,
+.angle-control button {
+    border: 1px solid #bed9e02b;
+    background: #101c2c99;
+    backdrop-filter: blur(20px);
+    color: var(--text);
+    border-radius: 50%;
+    min-width: 44px;
+    height: 44px;
+    padding: 8px;
+    font-size: 17px
+}
+
+.tour-tools button:hover:not(:disabled),
+.angle-control button:hover {
+    border-color: var(--accent);
+    color: var(--accent)
+}
+
+.scene-panel {
+    position: absolute;
+    left: 36px;
+    bottom: 126px;
+    width: 270px;
+    z-index: 4;
+    background: #101c2cbf;
+    border: 1px solid #bed9e02b;
+    border-radius: 15px;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 15px 45px #0003;
+    overflow: hidden
+}
+
+.scene-panel-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 11px;
+    letter-spacing: .07em
+}
+
+.scene-panel nav {
+    max-height: 35dvh;
+    overflow: auto;
+    padding: 0 10px 10px;
+    scrollbar-width: thin
+}
+
+.scene-panel nav[hidden] {
+    display: none
+}
+
+.scene-panel nav button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    padding: 15px 10px;
+    font-size: 12px
+}
+
+.scene-panel nav button:hover {
+    background: #ffffff08;
+    color: var(--text)
+}
+
+.scene-panel nav button[aria-pressed=true] {
+    background: #65c4b510;
+    color: var(--text);
+    border-color: #65c4b525
+}
+
+.scene-number {
+    font-size: 9px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums
+}
+
+.scene-indicator {
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    margin-left: auto;
+    flex-shrink: 0
+}
+
+.scene-panel nav button[aria-pressed=true] .scene-indicator {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px #65c4b544
+}
+
+.scene-panel img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px
+}
+
+.tour-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 110px 25px 140px;
+    pointer-events: none
+}
+
+.tour-placeholder h2 {
+    font-size: clamp(24px, 3vw, 44px);
+    font-weight: 300;
+    letter-spacing: -.04em;
+    margin: 12px 0
+}
+
+.tour-placeholder>p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 26px
+}
+
+.placeholder-label {
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: 8px;
+    border: 1px solid #65c4b530;
+    border-radius: 30px;
+    padding: 9px 14px;
+    color: var(--accent)
+}
+
+.placeholder-orbit {
+    position: absolute;
+    width: min(60vw, 620px);
+    aspect-ratio: 1;
+    opacity: .22;
+    z-index: 0
+}
+
+.placeholder-orbit span {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #65c4b555;
+    border-radius: 50%;
+    transform: rotateX(60deg) rotate(-25deg)
+}
+
+.placeholder-orbit span:nth-child(2) {
+    inset: 13%;
+    transform: rotateY(60deg) rotate(25deg)
+}
+
+.placeholder-orbit span:nth-child(3) {
+    inset: 26%;
+    transform: none
+}
+
+.tour-placeholder>h2,
+.tour-placeholder>p,
+.tour-placeholder>.eyebrow,
+.placeholder-label {
+    z-index: 1
+}
+
+.tour-corner-note {
+    position: absolute;
+    right: 36px;
+    bottom: 40px;
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--text);
+    z-index: 2
+}
+
+.tour-corner-note span {
+    color: var(--muted);
+    margin-left: 12px;
+    font-size: 8px
+}
+
+.angle-control {
+    position: absolute;
+    left: 36px;
+    bottom: 135px;
+    z-index: 3
+}
+
+.angle-control>div {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    margin-top: 14px
+}
+
+.angle-control>div>span {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums
+}
+
+.angle-control small {
+    font-size: 11px;
+    color: var(--muted)
+}
+
+.angle-control p {
+    font-size: 10px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-top: 18px
+}
+
+.tour-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px 24px;
+    background: #101c2ce8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    z-index: 8;
+    text-align: center
+}
+
+.location-callouts__card {
+    background: #101c2cd9 !important;
+    backdrop-filter: blur(18px);
+    color: var(--text) !important;
+    border: 1px solid #65c4b540 !important;
+    pointer-events: auto;
+    cursor: pointer
+}
+
+.location-callouts__lines path {
+    stroke: var(--accent) !important
+}
+
+.location-callouts__lines circle {
+    fill: var(--accent) !important;
+    stroke: var(--bg) !important
+}
+
+.location-detail {
+    position: absolute;
+    z-index: 100010;
+    right: 24px;
+    bottom: 125px;
+    max-width: 340px;
+    padding: 24px;
+    background: #101c2ce8;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    pointer-events: auto;
+    box-shadow: 0 12px 40px #0006
+}
+
+.location-detail>button {
+    float: right;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 12px
+}
+
+.location-detail p {
+    line-height: 1.7
+}
+
+.landmark-legend {
+    background: #101c2cd9 !important;
+    backdrop-filter: blur(20px);
+    color: var(--text) !important;
+    border-color: var(--border) !important
+}
+
+.landmark-legend button {
+    color: var(--text) !important
+}
+
+.landmark-legend .is-open {
+    color: var(--accent) !important
+}
+
+.location-page .landmark-legend {
+    bottom: 125px !important;
+    max-height: 45dvh
+}
+
+@media(max-width:700px) {
+    .tour-brand-bar {
+        top: max(22px, env(safe-area-inset-top));
+        left: 20px;
+        right: 20px
+    }
+
+    .tour-brand strong {
+        font-size: 34px
+    }
+
+    .tour-brand>span {
+        font-size: 12px
+    }
+
+    .tour-brand small {
+        font-size: 6px
+    }
+
+    .tour-live {
+        display: none
+    }
+
+    .tour-heading {
+        left: 20px;
+        top: 100px;
+        max-width: 75vw
+    }
+
+    .tour-heading h1 {
+        font-size: 36px;
+        margin: 8px 0 12px
+    }
+
+    .tour-subtitle {
+        font-size: 11px
+    }
+
+    .tour-tools {
+        right: 20px;
+        top: 100px;
+        flex-direction: column
+    }
+
+    .tour-tools button {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 13px
+    }
+
+    .scene-panel {
+        left: 16px;
+        bottom: 112px;
+        width: min(260px, calc(100vw - 32px))
+    }
+
+    .scene-panel nav {
+        max-height: 24dvh
+    }
+
+    .scene-panel-toggle {
+        padding: 14px 16px
+    }
+
+    .scene-panel nav button {
+        padding: 12px 8px
+    }
+
+    .tour-placeholder {
+        padding-bottom: 200px;
+        padding-top: 160px
+    }
+
+    .tour-placeholder h2 {
+        font-size: 26px
+    }
+
+    .tour-placeholder>p {
+        max-width: 250px;
+        line-height: 1.6
+    }
+
+    .tour-corner-note {
+        right: 20px;
+        bottom: 100px;
+        font-size: 9px
+    }
+
+    .tour-corner-note span {
+        display: none
+    }
+
+    .angle-control {
+        left: 20px;
+        bottom: 130px
+    }
+
+    .angle-control>div {
+        gap: 16px
+    }
+
+    .is-plan .tour-scene-image {
+        padding: 160px 12px 105px
+    }
+
+    .location-detail {
+        bottom: 115px;
+        right: 16px;
+        left: 16px;
+        max-width: none
+    }
+
+    .location-page .landmark-legend {
+        bottom: 110px !important;
+        max-height: 30dvh
+    }
+}
+
+@media(max-height:500px) and (min-width:701px) {
+    .tour-heading {
+        top: 90px
+    }
+
+    .tour-heading h1 {
+        font-size: 32px
+    }
+
+    .scene-panel {
+        left: auto;
+        right: 24px;
+        bottom: 110px
+    }
+
+    .scene-panel nav {
+        max-height: 30dvh
+    }
+
+    .tour-placeholder {
+        padding: 60px 25px 90px
+    }
+
+    .angle-control {
+        bottom: 110px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important
+    }
+}
+
+.location-page .landmark-panorama-container .landmark-legend {
+    top: auto !important;
+    left: 36px;
+    right: auto;
+    width: 200px;
+    height: auto;
+    max-height: 42dvh;
+    overflow: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px #0003
+}
+
+.location-page .landmark-legend__title,
+.location-page .landmark-legend__eyebrow,
+.location-page .landmark-filter__label {
+    color: var(--text) !important
+}
+
+@media(max-width:700px) {
+    .location-page .landmark-panorama-container .landmark-legend {
+        left: 16px;
+        width: min(260px, calc(100vw - 32px));
+        max-height: 28dvh
+    }
+}
+
+/* An invitation into the tour, followed by quiet, persistent exploration tools. */
+.experience-actions {
+    position: fixed;
+    right: 32px;
+    top: max(28px, env(safe-area-inset-top));
+    display: flex;
+    gap: 8px;
+    z-index: 100007;
+    align-items: center
+}
+
+.experience-actions button {
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid #d1e3eb30;
+    border-radius: 50%;
+    background: #101c2c80;
+    backdrop-filter: blur(20px);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    font-size: 15px
+}
+
+.experience-actions button:hover {
+    border-color: var(--accent)
+}
+
+.experience-actions svg {
+    width: 19px;
+    height: 19px
+}
+
+.experience-actions .explore-trigger {
+    border-radius: 28px;
+    padding: 0 20px;
+    display: flex;
+    gap: 22px;
+    font-size: 11px;
+    letter-spacing: .07em
+}
+
+.tour-live {
+    display: none
+}
+
+dialog {
+    color: var(--text);
+    border: 1px solid #bed9e026;
+    background: #101c2cf5;
+    padding: 0
+}
+
+dialog::backdrop {
+    background: #04101b9c;
+    backdrop-filter: blur(9px)
+}
+
+dialog button:focus-visible,
+dialog a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px
+}
+
+.welcome-dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    background: linear-gradient(90deg, #081422e8 0%, #08142288 55%, #08142222);
+    overflow: auto
+}
+
+.welcome-dialog::backdrop {
+    background: #04101b33;
+    backdrop-filter: blur(1px)
+}
+
+.welcome-content {
+    position: relative;
+    padding: clamp(70px, 12vh, 150px) 7vw 100px;
+    max-width: 920px
+}
+
+.welcome-content h1 {
+    font-size: clamp(54px, 7.8vw, 116px);
+    font-weight: 300;
+    line-height: .99;
+    letter-spacing: -.065em;
+    margin: 30px 0
+}
+
+.welcome-content h1 em {
+    font-style: normal;
+    color: var(--accent)
+}
+
+.welcome-content>p:not(.eyebrow) {
+    font-size: 13px;
+    color: #c0cdd6;
+    line-height: 1.9;
+    letter-spacing: .015em
+}
+
+.enter-tour {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 17px 0;
+    border: 0;
+    border-bottom: 1px solid #65c4b588;
+    background: none;
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: .06em;
+    margin-top: 30px
+}
+
+.enter-tour span {
+    color: var(--accent);
+    font-size: 24px;
+    transition: transform .2s
+}
+
+.enter-tour:hover span {
+    transform: translate(3px, -3px)
+}
+
+.welcome-footnote {
+    display: block;
+    font-size: 9px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-top: 20px
+}
+
+.welcome-edition {
+    position: absolute;
+    bottom: 30px;
+    right: 36px;
+    font-size: 10px;
+    letter-spacing: .2em
+}
+
+.welcome-edition span {
+    display: block;
+    font-size: 7px;
+    color: var(--muted);
+    margin-top: 8px
+}
+
+.directory-dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(620px, 100%);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    padding: 35px 42px;
+    overflow: auto;
+    border-top: 0;
+    border-bottom: 0;
+    border-right: 0
+}
+
+.dialog-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px
+}
+
+.dialog-topline>button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 12px
+}
+
+.directory-dialog h2,
+.guide-dialog h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 300;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+    margin: 40px 0
+}
+
+.directory-dialog nav a {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    text-decoration: none;
+    padding: 23px 0;
+    border-top: 1px solid #bed9e020;
+    transition: color .2s
+}
+
+.directory-dialog nav a>span:first-child {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.directory-dialog nav a>span:last-child {
+    margin-left: auto;
+    color: var(--accent)
+}
+
+.directory-dialog strong {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -.025em
+}
+
+.directory-dialog small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px
+}
+
+.directory-dialog a[aria-current=page] strong,
+.directory-dialog a:hover strong {
+    color: var(--accent)
+}
+
+.directory-note {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .03em;
+    padding-top: 28px
+}
+
+.guide-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 28px 34px;
+    border-radius: 18px;
+    overflow: auto
+}
+
+.guide-dialog h2 {
+    font-size: 34px;
+    margin: 28px 0
+}
+
+.guide-dialog ol {
+    padding-left: 20px
+}
+
+.guide-dialog li {
+    padding: 8px 0 12px 10px;
+    color: var(--accent)
+}
+
+.guide-dialog li strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text)
+}
+
+.guide-dialog li p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8
+}
+
+.guide-dialog .enter-tour {
+    margin-top: 12px;
+    width: 100%;
+    justify-content: space-between
+}
+
+.experience-notice {
+    position: fixed;
+    right: 24px;
+    top: 85px;
+    max-width: calc(100% - 48px);
+    z-index: 100008;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 12px
+}
+
+@media(max-width:700px) {
+    .experience-actions {
+        right: 16px;
+        top: max(22px, env(safe-area-inset-top));
+        gap: 6px
+    }
+
+    .experience-actions button {
+        height: 36px;
+        min-width: 36px
+    }
+
+    .experience-actions .explore-trigger {
+        padding: 0 12px;
+        gap: 10px;
+        font-size: 10px
+    }
+
+    .experience-actions>button:first-child {
+        display: none
+    }
+
+    .tour-brand small {
+        max-width: 115px;
+        letter-spacing: .06em
+    }
+
+    .welcome-content {
+        padding: 15dvh 7vw 100px
+    }
+
+    .welcome-content h1 {
+        font-size: clamp(50px, 12vw, 76px);
+        margin: 28px 0
+    }
+
+    .welcome-content>.eyebrow {
+        font-size: 8px
+    }
+
+    .welcome-content>p:not(.eyebrow) {
+        font-size: 12px
+    }
+
+    .welcome-edition {
+        right: 24px;
+        bottom: 24px;
+        font-size: 8px
+    }
+
+    .directory-dialog {
+        padding: 22px 24px
+    }
+
+    .directory-dialog h2 {
+        margin: 28px 0
+    }
+
+    .directory-dialog nav a {
+        padding: 20px 0;
+        gap: 18px
+    }
+
+    .directory-dialog strong {
+        font-size: 20px
+    }
+
+    .guide-dialog {
+        padding: 20px 24px
+    }
+}
+
+@media(max-height:550px) and (min-width:701px) {
+    .welcome-content {
+        padding: 40px 7vw
+    }
+
+    .welcome-content h1 {
+        font-size: 55px;
+        margin: 20px 0
+    }
+
+    .welcome-content .enter-tour {
+        margin-top: 12px
+    }
+
+    .welcome-footnote {
+        margin-top: 12px
+    }
+}
+
+/* Contextual controls keep only the relevant filters in each tour. */
+.project-brand img {
+    width: 74px;
+    height: 56px;
+    object-fit: contain;
+    background: #f5f6f4;
+    padding: 5px;
+    border-radius: 6px
+}
+
+.project-brand>span {
+    letter-spacing: .04em;
+    font-size: 23px;
+    font-weight: 400
+}
+
+.project-brand small {
+    font-size: 7px;
+    letter-spacing: .13em
+}
+
+.directory-dialog .directory-group {
+    border-top: 1px solid #bed9e020
+}
+
+.directory-dialog .directory-group>a {
+    border: 0;
+    padding: 20px 0
+}
+
+.directory-dialog .directory-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 0 20px 34px
+}
+
+.directory-dialog .directory-filters a {
+    display: block;
+    border: 1px solid #65c4b530;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.directory-dialog .directory-filters a:hover {
+    background: #65c4b510;
+    color: var(--accent)
+}
+
+.context-filters {
+    position: absolute;
+    z-index: 4;
+    left: 36px;
+    bottom: 124px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: #101c2cda;
+    backdrop-filter: blur(24px);
+    border: 1px solid #bed9e02b;
+    border-radius: 14px;
+    padding: 14px 18px;
+    max-width: calc(100% - 72px);
+    box-shadow: 0 12px 36px #0003
+}
+
+.context-filters label,
+.filter-label {
+    font-size: 9px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap
+}
+
+.context-filters select {
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 28px 10px 12px;
+    max-width: 250px;
+    cursor: pointer
+}
+
+.context-filters select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px
+}
+
+.filter-divider {
+    width: 1px;
+    height: 26px;
+    background: var(--border);
+    flex-shrink: 0
+}
+
+.segmented-filter {
+    display: flex;
+    gap: 3px
+}
+
+.segmented-filter button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 11px;
+    white-space: nowrap
+}
+
+.segmented-filter button[aria-pressed=true] {
+    background: #65c4b515;
+    border-color: #65c4b540;
+    color: var(--accent)
+}
+
+.filter-count {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap
+}
+
+.compact-heading {
+    top: 116px
+}
+
+.compact-heading h1 {
+    font-size: 36px;
+    margin: 6px 0 8px
+}
+
+.panorama-mount {
+    position: absolute;
+    inset: 0;
+    touch-action: none
+}
+
+.panorama-mount canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab
+}
+
+.panorama-mount canvas:active {
+    cursor: grabbing
+}
+
+.panorama-arrows {
+    position: absolute;
+    z-index: 3;
+    right: 36px;
+    bottom: 135px;
+    display: flex;
+    gap: 14px;
+    align-items: center
+}
+
+.panorama-arrows button,
+.panorama-zoom button,
+.plan-zoom button {
+    background: #101c2cc9;
+    color: var(--text);
+    backdrop-filter: blur(20px);
+    border: 1px solid #bed9e02b;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px
+}
+
+.panorama-arrows span {
+    font-size: 10px;
+    letter-spacing: .03em;
+    color: var(--text);
+    text-shadow: 0 1px 10px #000
+}
+
+.panorama-zoom {
+    position: absolute;
+    z-index: 3;
+    right: 36px;
+    top: 116px;
+    display: flex;
+    gap: 6px
+}
+
+.panorama-message {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #101c2cbf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 13px;
+    pointer-events: none
+}
+
+.panorama-message button {
+    pointer-events: auto;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 6px
+}
+
+.plan-surface {
+    position: absolute;
+    inset: 90px 24px 215px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 12px
+}
+
+.plan-sheet {
+    min-width: 100%;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.plan-sheet img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    max-width: none;
+    max-height: none
+}
+
+.plan-stage {
+    background: radial-gradient(ellipse at center, #2a3d50, #101c2c 80%)
+}
+
+.plan-stage .compact-heading {
+    top: 105px;
+    z-index: 2;
+    pointer-events: none
+}
+
+.plan-stage .compact-heading h1 {
+    font-size: 28px
+}
+
+.plan-zoom {
+    position: absolute;
+    z-index: 4;
+    right: 36px;
+    bottom: 126px;
+    display: flex;
+    gap: 6px
+}
+
+.plan-zoom button:nth-child(2) {
+    width: 60px;
+    border-radius: 24px;
+    font-size: 11px
+}
+
+@media(min-width:1000px) {
+    .plan-surface {
+        left: 200px
+    }
+
+    .plan-filters {
+        gap: 12px
+    }
+
+    .plan-filters .filter-count {
+        display: none
+    }
+}
+
+@media(max-width:1100px) {
+    .window-filters {
+        max-width: calc(100% - 72px);
+        gap: 10px
+    }
+
+    .window-filters .filter-label {
+        display: none
+    }
+
+    .panorama-arrows {
+        bottom: 210px
+    }
+
+    .plan-filters {
+        gap: 8px
+    }
+
+    .plan-filters>label,
+    .plan-filters>.filter-label,
+    .plan-filters>.filter-count {
+        display: none
+    }
+
+    .plan-zoom {
+        bottom: 205px
+    }
+}
+
+@media(max-width:700px) {
+    .project-brand {
+        gap: 8px
+    }
+
+    .project-brand img {
+        width: 46px;
+        height: 40px;
+        padding: 3px
+    }
+
+    .project-brand>span {
+        font-size: 17px
+    }
+
+    .project-brand small {
+        font-size: 5px;
+        letter-spacing: .04em;
+        max-width: 115px
+    }
+
+    .context-filters {
+        left: 16px;
+        bottom: 108px;
+        padding: 12px;
+        gap: 10px;
+        max-width: calc(100% - 32px);
+        flex-wrap: wrap;
+        border-radius: 12px
+    }
+
+    .window-filters {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        width: calc(100% - 32px)
+    }
+
+    .window-filters select {
+        max-width: none;
+        width: 100%;
+        min-width: 0
+    }
+
+    .window-filters .filter-divider {
+        display: none
+    }
+
+    .window-filters .filter-label {
+        display: block
+    }
+
+    .segmented-filter button {
+        padding: 9px 10px;
+        font-size: 10px
+    }
+
+    .window-filters .segmented-filter {
+        justify-content: space-between
+    }
+
+    .compact-heading {
+        top: 100px
+    }
+
+    .compact-heading h1 {
+        font-size: 30px
+    }
+
+    .panorama-arrows {
+        left: 20px;
+        right: auto;
+        bottom: 240px
+    }
+
+    .panorama-zoom {
+        right: 16px;
+        top: 110px;
+        flex-direction: column
+    }
+
+    .panorama-arrows button,
+    .panorama-zoom button {
+        width: 36px;
+        height: 36px
+    }
+
+    .plan-surface {
+        inset: 175px 12px 245px
+    }
+
+    .plan-filters {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: calc(100% - 32px)
+    }
+
+    .plan-filters select {
+        width: 100%;
+        max-width: none
+    }
+
+    .plan-filters .filter-divider {
+        display: none
+    }
+
+    .plan-filters .segmented-filter button {
+        flex: 1
+    }
+
+    .plan-zoom {
+        right: 16px;
+        top: 112px;
+        bottom: auto
+    }
+
+    .plan-zoom button {
+        width: 34px;
+        height: 34px
+    }
+
+    .plan-zoom button:nth-child(2) {
+        width: 48px
+    }
+
+    .plan-stage .compact-heading {
+        top: 100px
+    }
+
+    .directory-dialog .directory-filters {
+        padding-left: 32px
+    }
+
+    .directory-dialog .directory-filters a {
+        padding: 8px 10px
+    }
+}
+
+@media(max-height:500px) and (min-width:701px) {
+    .context-filters {
+        bottom: 102px;
+        padding: 8px 12px
+    }
+
+    .context-filters>label,
+    .context-filters>.filter-label {
+        display: none
+    }
+
+    .panorama-arrows {
+        bottom: 165px
+    }
+
+    .plan-zoom {
+        bottom: 160px
+    }
+
+    .plan-surface {
+        inset: 80px 24px 175px 180px
+    }
+
+    .compact-heading {
+        top: 90px
+    }
+
+    .compact-heading h1 {
+        font-size: 27px
+    }
+}
+
+.home-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

@@ -1,0 +1,20 @@
+﻿body { margin: 0; }
+.building-tour { background: #101412; color: #fff; font-family: system-ui, sans-serif; }
+.building-tour__viewport { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.building-tour__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; }
+.building-tour__canvas.is-dragging { cursor: grabbing; }
+.building-tour__canvas:focus-visible { outline: 2px solid #c9d2cc; outline-offset: -4px; }
+.building-tour__status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 16px 24px; background: #101412dd; border-radius: 8px; text-align: center; pointer-events: none; }
+.building-tour__status progress { accent-color: #c9d2cc; max-width: 100%; }
+.building-tour__hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 30px; background: #101412cc; font-size: 13px; width: max-content; max-width: calc(100% - 64px); text-align: center; pointer-events: none; }
+
+
+.building-tour__arrows { position: absolute; right: 24px; bottom: 100px; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 6px; }
+.building-tour__arrow { border: 1px solid #ffffff50; border-radius: 12px; background: #101412dd; color: #fff; font-size: 24px; cursor: pointer; }
+.building-tour__arrow:hover:not(:disabled) { background: #39483f; }
+.building-tour__arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.building-tour__arrow:disabled { opacity: .4; cursor: default; }
+.building-tour__arrow--up { grid-area: 1 / 2; }
+.building-tour__arrow--left { grid-area: 2 / 1; }
+.building-tour__arrow--right { grid-area: 2 / 3; }
+.building-tour__arrow--down { grid-area: 3 / 2; }

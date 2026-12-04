@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap');
+
+.wv-page {
+    --wv-forest: var(--brand-forest, #1E3A2F);
+    --wv-brass: var(--accent-brass, #B08D57);
+    --wv-glass: rgba(255, 255, 255, .94);
+    --wv-line: var(--border-sand, #E6DFD3);
+    --wv-text: var(--text-primary, #1F2421);
+    --wv-muted: var(--text-muted, #5E6660);
+    --wv-eyebrow: var(--accent-brass-text, #8A6A2F);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.wv-page.is-night {
+    --wv-glass: rgba(18, 34, 28, .88);
+    --wv-line: rgba(233, 220, 195, .22);
+    --wv-text: #F2EEE6;
+    --wv-muted: #A9B8AE;
+    --wv-eyebrow: #D3B37E;
+}
+
+.wv-page button {
+    font: inherit;
+}
+
+/* Shared glass surface */
+.wv-time,
+.wv-card,
+.wv-hint,
+.wv-page .panorama-zoom button {
+    background: var(--wv-glass);
+    border: 1px solid var(--wv-line);
+    color: var(--wv-text);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: background .5s ease, border-color .5s ease, color .5s ease;
+}
+
+/* ---------- Time of day ---------- */
+.wv-time {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    animation: wvDrop .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes wvDrop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+}
+
+.wv-time button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--wv-muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .3s, color .3s;
+}
+
+.wv-time button:hover {
+    color: var(--wv-text);
+}
+
+.wv-time button[aria-pressed="true"] {
+    background: var(--wv-forest);
+    color: #fff;
+}
+
+.wv-page.is-night .wv-time button[aria-pressed="true"] {
+    background: var(--wv-brass);
+}
+
+/* ---------- Your view card ---------- */
+.wv-card {
+    position: absolute;
+    left: 28px;
+    bottom: 28px;
+    z-index: 20;
+    width: 300px;
+    display: flex;
+    gap: 18px;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .14);
+    animation: wvRise .8s cubic-bezier(.22, 1, .36, 1) .1s both;
+}
+
+@keyframes wvRise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.wv-card-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-left: 2px solid var(--wv-brass);
+    padding-left: 14px;
+}
+
+.wv-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    font-weight: 600;
+    color: var(--wv-eyebrow);
+}
+
+.wv-floor {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.05;
+    text-transform: capitalize;
+    animation: wvSwap .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.wv-sub {
+    font-size: 12px;
+    color: var(--wv-muted);
+    animation: wvSwap .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes wvSwap {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.wv-steps {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.wv-step {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--wv-line);
+    background: transparent;
+    color: var(--wv-text);
+    transition: transform .2s, background .2s, opacity .2s;
+}
+
+.wv-step-up {
+    border: 0;
+    background: var(--wv-forest);
+    color: #fff;
+}
+
+.wv-page.is-night .wv-step-up {
+    background: var(--wv-brass);
+}
+
+.wv-step:active:not(:disabled) {
+    transform: scale(.94);
+}
+
+.wv-step:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+/* Floor scale: top floor at the top */
+.wv-scale {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 2px;
+}
+
+.wv-scale button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 48px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--wv-muted);
+}
+
+.wv-scale-label {
+    font-size: 11px;
+    width: 22px;
+    text-align: right;
+    transition: color .25s;
+}
+
+.wv-scale-tick {
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--wv-line);
+    transition: width .35s cubic-bezier(.22, 1, .36, 1), background .25s, height .25s;
+}
+
+.wv-scale button:hover .wv-scale-tick {
+    width: 14px;
+    background: var(--wv-muted);
+}
+
+.wv-scale button[aria-pressed="true"] {
+    color: var(--wv-brass);
+    font-weight: 600;
+}
+
+.wv-scale button[aria-pressed="true"] .wv-scale-tick {
+    width: 20px;
+    height: 3px;
+    background: var(--wv-brass);
+}
+
+.wv-scale button:focus-visible {
+    outline: 2px solid var(--wv-brass);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---------- Drag hint ---------- */
+.wv-hint {
+    position: absolute;
+    right: 28px;
+    bottom: 40px;
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--wv-muted);
+    animation: wvHint 6s ease both;
+}
+
+@keyframes wvHint {
+    0% {
+        opacity: 0;
+    }
+
+    10%,
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ---------- PanoramaView zoom buttons, restyled ---------- */
+.wv-page .panorama-zoom {
+    position: absolute;
+    right: 28px;
+    bottom: 96px;
+    top: auto;
+    left: auto;
+    transform: none;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wv-page .panorama-zoom button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    .wv-time {
+        top: 76px;
+    }
+
+    .wv-time button {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .wv-card {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: 104px;
+        padding: 16px;
+    }
+
+    .wv-floor {
+        font-size: 28px;
+    }
+
+    .wv-hint {
+        display: none;
+    }
+
+    .wv-page .panorama-zoom {
+        right: 12px;
+        bottom: auto;
+        top: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wv-time,
+    .wv-card,
+    .wv-floor,
+    .wv-sub,
+    .wv-hint {
+        animation: none;
+    }
+}
+/* Panorama controls sit together at the top; the building picker has no time bar. */
+.wv-panorama .wv-card {
+    bottom: 92px;
+    max-height: calc(100dvh - 224px);
+    overflow-y: auto;
+    animation: none;
+}
+.wv-panorama .wv-card .wv-time {
+    position: static;
+    transform: none;
+    align-self: flex-start;
+    margin-bottom: 8px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: none;
+    animation: none;
+}
+.wv-panorama .wv-card .wv-time button { padding: 0 10px; height: 32px; font-size: 11px; }
+@media(max-width:760px) {
+    .wv-panorama .wv-card { top: 100px; bottom: auto; max-height: calc(100dvh - 208px); }
+}
+/* Keep the building visible until the panorama has rendered. */
+.wv-building-cover { position: absolute; inset: 0; z-index: 19; opacity: 1; transition: opacity .45s ease; }
+.wv-building-cover.is-revealed { opacity: 0; pointer-events: none; }
+@media(prefers-reduced-motion:reduce) { .wv-building-cover { transition-duration: .01s; } }
+/* Begin the camera-style handoff only after the panorama is ready underneath. */
+.wv-building-cover {
+    transition: opacity .85s cubic-bezier(.4, 0, .2, 1);
+    will-change: opacity;
+}
+.wv-building-cover .wfp-plane {
+    transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+.wv-building-cover.is-revealed .wfp-plane { transform: scale(1.18); }
+.wv-building-cover.is-revealed .wfp-card,
+.wv-building-cover.is-revealed .wfp-panel,
+.wv-building-cover.is-revealed .wfp-floor-light,
+.wv-building-cover.is-revealed .wfp-bar {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+.wv-panorama .wv-card,
+.wv-panorama .panorama-zoom,
+.wv-panorama .wv-hint { transition: opacity .3s ease; }
+.wv-panorama.is-entering-view .wv-card,
+.wv-panorama.is-entering-view .panorama-zoom,
+.wv-panorama.is-entering-view .wv-hint { opacity: 0; pointer-events: none; }
+@media(prefers-reduced-motion:reduce) {
+    .wv-building-cover { transition-duration: .01s; }
+    .wv-building-cover.is-revealed .wfp-plane { transform: none; }
+    .wv-building-cover .wfp-plane { transition: none; }
+}

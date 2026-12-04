@@ -1,0 +1,332 @@
+
+.window-view {
+    position: fixed;
+    inset: 0;
+    /* Above the bottom dock (100020) and the brand/pager (100015). */
+    z-index: 100030;
+    background: #1D1915;
+    overflow: hidden;
+    /* The overlay eases in rather than popping — first impressions matter. */
+    animation: window-view-enter 0.4s ease both;
+}
+
+@keyframes window-view-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* R3F sets inline sizing on its container, so size it the same way the
+   location panorama does — absolute, full-bleed, drag cursor. */
+.window-view__canvas {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: grab;
+}
+
+.window-view__canvas:active {
+    cursor: grabbing;
+}
+
+/* Back and menu share a stack so menu height never controls button placement. */
+.window-view__navigation {
+    position: absolute;
+    z-index: 70;
+    left: max(2%, env(safe-area-inset-left));
+    bottom: calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: min(220px, calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height: calc(calc(100 * var(--viewport-height)) - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.window-view__navigation .window-view__close {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    width: auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+}
+
+.window-view__navigation .window-view__menu {
+    position: static;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 640px) {
+    .window-view__navigation {
+        left: max(16px, env(safe-area-inset-left));
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        width: min(126px, calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+        gap: 6px;
+        max-height: calc(calc(100 * var(--viewport-height)) - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+    .window-view__navigation .window-view__close { min-height: 32px; height: 32px; padding: 0 10px; gap: 5px; font-size: 11px; }
+    .window-view__navigation .window-view__menu { padding: 4px 5px; gap: 0; }
+    .window-view__navigation .window-view__times { gap: 1px; padding-bottom: 4px; margin-bottom: 4px; }
+    .window-view__navigation .window-view__time { min-width: 0; min-height: 26px; padding: 2px; gap: 1px; font-size: 7px; }
+    .window-view__navigation .window-view__time svg { width: 12px; height: 12px; }
+    .window-view__navigation .window-view__menu-label { padding: 0 6px; font-size: 6px; letter-spacing: .5px; margin-bottom: 3px; }
+    .window-view__navigation .window-view__floor { min-height: 20px; padding: 3px 6px; font-size: 8px; letter-spacing: .5px; flex-shrink: 0; }
+}
+
+@media (max-height: 520px), (max-width: 1024px) and (orientation: landscape) {
+    .window-view__navigation {
+        left: max(16px, env(safe-area-inset-left));
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        max-height: calc(calc(100 * var(--viewport-height)) - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        width: min(126px, calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+        gap: 6px;
+    }
+    .window-view__navigation .window-view__close { min-height: 32px; height: 32px; padding: 0 10px; font-size: 11px; }
+    .window-view__navigation .window-view__floor { min-height: 20px; flex-shrink: 0; font-size: 8px; }
+    .window-view__navigation .window-view__time { min-height: 26px; font-size: 7px; }
+}
+
+/* ---- close ---- */
+
+.window-view__close {
+    position: absolute;
+    z-index: 70;
+    top: 26px;
+    right: 4%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(193, 170, 144, 0.55);
+    border-radius: 50%;
+    background: rgba(29, 25, 21, 0.7);
+    color: #C1AA90;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.window-view__close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.window-view__close:hover {
+    color: #FCFAF8;
+    border-color: #C1AA90;
+    background: rgba(29, 25, 21, 0.9);
+}
+
+/* ---- floor menu, bottom-left ---- */
+
+.window-view__menu {
+    position: absolute;
+    border-radius: 5px;
+    z-index: 50;
+    left: 4%;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 140px;
+    padding: 12px 10px;
+    background: rgba(29, 25, 21, 0.78);
+    border: 1px solid rgba(193, 170, 144, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.window-view__menu-label {
+    margin: 0 0 6px;
+    padding: 0 12px;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 2.2px;
+    color: rgba(193, 170, 144, 0.75);
+}
+
+.window-view__floor {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2.2px;
+    text-align: left;
+    color: #C1AA90;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.window-view__floor:hover {
+    color: #FCFAF8;
+    background: rgba(193, 170, 144, 0.12);
+}
+
+.window-view__floor.is-active {
+    color: #FCFAF8;
+    border-left-color: #C1AA90;
+    background: rgba(193, 170, 144, 0.16);
+}
+
+.window-view__error {
+    max-width: 180px;
+    margin: 8px 12px;
+    font: 12px/1.5 Arial, sans-serif;
+    color: #FCFAF8;
+}
+
+/* ---- small screens ---- */
+
+@media (max-width: 640px) {
+    .window-view__close {
+        top: 18px;
+        right: 16px;
+    }
+
+    .window-view__menu {
+        left: 16px;
+        bottom: 96px;
+        min-width: 122px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .window-view {
+        animation: none;
+    }
+
+    .window-view__close,
+    .window-view__floor {
+        transition: none;
+    }
+}
+/* Time-of-day icons and camera controls stay outside the draggable canvas. */
+.window-view__times {
+    display: flex;
+    gap: 4px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(193, 170, 144, 0.3);
+}
+.window-view__time {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 54px;
+    min-height: 54px;
+    padding: 7px 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #C1AA90;
+    cursor: pointer;
+    font: 10px Arial, sans-serif;
+}
+.window-view__time[aria-pressed="true"] {
+    border-color: rgba(193, 170, 144, 0.6);
+    background: rgba(193, 170, 144, 0.16);
+    color: #FCFAF8;
+}
+.window-view__time:hover { background: rgba(193, 170, 144, 0.12); }
+.window-view__time svg, .window-view__tools svg { width: 22px; height: 22px; }
+.window-view__tools {
+    position: absolute;
+    z-index: 50;
+    right: 4%;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.window-view__tools button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(193, 170, 144, 0.55);
+    border-radius: 50%;
+    background: rgba(29, 25, 21, 0.78);
+    color: #FCFAF8;
+    cursor: pointer;
+}
+.window-view__tools button:disabled { opacity: 0.4; cursor: default; }
+.window-view__tools button:hover:not(:disabled) { background: #3A3126; }
+.window-view button:focus-visible { outline: 2px solid #C1AA90; outline-offset: 3px; }
+@media (max-width: 640px) {
+    .window-view__tools { right: 16px; bottom: 96px; }
+}
+@media (max-height: 520px) {
+    .window-view__menu { bottom: 12px; max-height: calc(calc(100 * var(--small-viewport-height)) - 24px); overflow-y: auto; }
+    .window-view__tools { bottom: 12px; }
+}
+
+@media (max-width: 1024px) and (orientation: landscape), (max-height: 600px) and (orientation: landscape) and (pointer: coarse) {
+    .window-view__menu {
+        left: max(var(--mobile-edge), env(safe-area-inset-left));
+        bottom: var(--mobile-bottom);
+        min-width: 0;
+        width: 126px;
+        padding: 4px 5px;
+        gap: 0;
+        /* Keep the top below the centered 44px page arrow, with an 8px gap. */
+        max-height: min(140px, calc(calc(50 * var(--viewport-height)) - 30px - var(--mobile-bottom)));
+        overflow-y: auto;
+    }
+    .window-view__times { gap: 1px; padding-bottom: 2px; margin-bottom: 2px; }
+    .window-view__time { min-width: 0; min-height: 26px; padding: 2px; gap: 1px; font-size: 7px; }
+    .window-view__time svg { width: 12px; height: 12px; }
+    .window-view__menu-label { padding: 0 6px; font-size: 6px; letter-spacing: .5px; margin-bottom: 3px; }
+    .window-view__floor { min-height: 20px; padding: 3px 6px; font-size: 8px; letter-spacing: .5px; }
+    .window-view__error { margin: 4px 6px; font-size: 9px; }
+}
+
+.window-view { --viewport-height: 1dvh; --small-viewport-height: 1svh; }
+
+/* Match the tour's forest, warm-white and brass palette. */
+.window-view__menu {
+    background: rgba(250, 248, 244, .97);
+    border-color: #e6dfd3;
+    color: #1e3a2f;
+    box-shadow: 0 8px 28px rgba(16, 36, 27, .16);
+    scrollbar-color: #b08d57 #f2eee6;
+}
+.window-view__menu-label { color: #806027; }
+.window-view__times { border-bottom-color: #ded8cc; }
+.window-view__time { color: #4f6057; }
+.window-view__time:hover { background: #e7ede7; color: #1e3a2f; }
+.window-view__time[aria-pressed="true"] {
+    border-color: #1e3a2f;
+    background: #1e3a2f;
+    color: #fff;
+}
+.window-view__floor { color: #4f6057; }
+.window-view__floor:hover { background: #e7ede7; color: #1e3a2f; }
+.window-view__floor.is-active {
+    background: #e6ede6;
+    border-left-color: #9a773d;
+    color: #1e3a2f;
+}
+.window-view__error { color: #7b3530; }
+.window-view__menu button:focus-visible { outline-color: #806027; }
+.window-view__close { background: #1e3a2f; border-color: #8fa394; color: #fff; }
+.window-view__close:hover { background: #2a5040; border-color: #b08d57; color: #fff; }

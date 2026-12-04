@@ -1,0 +1,666 @@
+/* Building floor picker. */
+.wfp {
+  --wfp-green: #1e3a2f;
+  --wfp-gold: #c9a46a;
+  --wfp-ink: #14231c;
+  --wfp-serif: 'Cormorant Garamond', Georgia, serif;
+  --wfp-ease: cubic-bezier(.22, 1, .36, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b1420;
+}
+
+/* The render, cover-fitted (size set from JS on resize only) */
+.wfp-plane {
+  position: absolute;
+  transition: transform .6s var(--wfp-ease);
+}
+
+.wfp.is-leaving .wfp-plane {
+  transform: scale(1.6);
+}
+
+.wfp-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  animation: none;
+}
+
+@keyframes wfp-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wfp-hit {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Floor ticks */
+.wfp-tick {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, .78);
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .08em;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: color .12s, opacity .12s;
+}
+
+.wfp-tick i {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transition: transform .14s ease-out;
+}
+
+.wfp-tick.is-active {
+  color: #fff;
+}
+
+.wfp-tick.is-active i {
+  transform: scaleX(2.4);
+}
+
+.wfp.has-active .wfp-tick:not(.is-active) {
+  opacity: .35;
+}
+
+/* Light bar: glides between floors, its huge shadow dims everything else */
+.wfp-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: linear-gradient(180deg, rgba(255, 236, 200, .38), rgba(255, 255, 255, .16));
+  box-shadow: none;
+  transition: transform .16s cubic-bezier(.2, .7, .3, 1), opacity .12s ease;
+}
+
+.wfp.has-active .wfp-bar {
+  opacity: 1;
+}
+
+.wfp.is-leaving .wfp-bar {
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+/* light sweeping across the floor each time it changes */
+.wfp-bar-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wfp-bar-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
+  transform: translateX(-120%);
+  animation: wfp-sweep .22s ease-out;
+}
+
+@keyframes wfp-sweep {
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* thin lines that extend the floor level beyond the tower */
+.wfp-bar-line {
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85));
+  transform-origin: right center;
+}
+
+.wfp-bar-line--left {
+  right: 100%;
+}
+
+.wfp-bar-line--right {
+  left: 100%;
+  transform: scaleX(-1);
+  transform-origin: left center;
+}
+
+/* Card that follows the bar */
+.wfp-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  width: 272px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--wfp-ink);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .35);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform .14s ease-out, opacity .12s ease;
+}
+
+.wfp.has-active .wfp-card {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wfp.is-leaving .wfp-card {
+  opacity: 0;
+}
+
+.wfp-card-media {
+  position: relative;
+  height: 120px;
+  background: linear-gradient(135deg, #22384a, #3f5f72);
+  overflow: hidden;
+}
+
+.wfp-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+  transition: opacity .12s ease;
+}
+
+@keyframes wfp-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.wfp-card-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(8, 14, 20, .7);
+  color: #fff;
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+
+.wfp-card-body {
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px 15px;
+}
+
+.wfp-card-eyebrow {
+  font: 600 10px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #a8864f;
+}
+
+.wfp-card-title {
+  font: 500 25px/1.1 var(--wfp-serif);
+}
+
+.wfp-card-title::first-letter {
+  text-transform: uppercase;
+}
+
+.wfp-card-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wfp-green);
+  color: #fff;
+  font: 600 12px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .05em;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.wfp-card-cta:hover {
+  background: #2a5040;
+}
+
+.wfp-card-cta span {
+  transition: transform .2s var(--wfp-ease);
+}
+
+.wfp-card-cta:hover span {
+  transform: translateX(3px);
+}
+
+/* Intro panel (bottom left, like the other tour cards) */
+.wfp-panel {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  z-index: 20;
+  width: 300px;
+  padding: 22px 22px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .96);
+  color: var(--wfp-ink);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+  transition: opacity .25s;
+}
+
+.wfp.is-leaving .wfp-panel {
+  opacity: 0;
+}
+
+.wfp-panel-eyebrow {
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #a8864f;
+}
+
+.wfp-panel-title {
+  margin: 10px 0 0;
+  font: 500 28px/1.08 var(--wfp-serif);
+}
+
+.wfp-panel-text {
+  margin: 10px 0 0;
+  font: 400 13px/1.5 Inter, system-ui, sans-serif;
+  color: rgba(20, 35, 28, .68);
+}
+
+.wfp-panel-floors {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.wfp-panel-floors button {
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(30, 58, 47, .16);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wfp-ink);
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.wfp-panel-floors button:hover,
+.wfp-panel-floors button.is-active {
+  background: var(--wfp-green);
+  border-color: var(--wfp-green);
+  color: #fff;
+}
+
+/* Fade into the panorama */
+.wfp-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #f5f2ec;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease .2s;
+}
+
+.wfp.is-leaving .wfp-fade {
+  opacity: 1;
+}
+
+/* "Back to building" button on the 360° card */
+.wv-back {
+  margin-top: 10px;
+  padding: 7px 13px;
+  border: 1px solid rgba(30, 58, 47, .22);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.wv-back:hover {
+  background: #1e3a2f;
+  color: #fff;
+}
+
+/* Phones / portrait */
+@media (max-aspect-ratio: 1/1) {
+  .wfp-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 96px;
+    width: auto;
+    padding: 14px 16px;
+  }
+
+  .wfp-panel-title,
+  .wfp-panel-text {
+    display: none;
+  }
+
+  .wfp-panel-floors {
+    margin-top: 10px;
+  }
+
+  .wfp-bar-line {
+    width: 40px;
+  }
+
+  .wfp-card {
+    width: auto;
+    right: 12px;
+    transform: translate3d(12px, calc(100dvh - 330px), 0) !important;
+    display: grid;
+    grid-template-columns: 112px 1fr;
+  }
+
+  .wfp-card-media {
+    height: auto;
+    min-height: 104px;
+  }
+
+  .wfp-card-title {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wfp-plane,
+  .wfp-bar,
+  .wfp-card,
+  .wfp-image,
+  .wfp-bar-sweep::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+.wfp-hit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wfp-panel-floors button:focus-visible,
+.wfp-card-cta:focus-visible {
+  outline: 2px solid #a8864f;
+  outline-offset: 3px;
+}
+
+.wfp.is-leaving {
+  pointer-events: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .wfp-panel {
+    bottom: 112px;
+  }
+}
+
+/* Keep the screen-sized dim layer stationary; only the tiny bar moves. */
+.wfp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(4, 10, 16, .28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+
+.wfp.has-active::after {
+  opacity: 1;
+}
+
+.wfp-bar {
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  contain: strict;
+}
+
+.wfp-card-media {
+  contain: layout paint;
+}
+
+.wfp-card {
+  transition: transform .16s cubic-bezier(.2, .7, .3, 1), opacity .12s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wfp::after,
+  .wfp-bar,
+  .wfp-card,
+  .wfp-card-media img {
+    transition: none;
+  }
+}
+
+/* Restore the original spotlight, glow, sweep and floor-level guide lines. */
+.wfp::after {
+  display: none;
+}
+
+.wfp-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+
+.wfp-shade i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  background: rgba(4, 10, 16, .48);
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform .16s cubic-bezier(.2, .7, .3, 1);
+}
+
+.wfp.has-active .wfp-shade {
+  opacity: 1;
+}
+
+.wfp-floor-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .95), 0 0 24px rgba(255, 226, 170, .55);
+  will-change: transform, opacity;
+  transition: transform .16s cubic-bezier(.2, .7, .3, 1), opacity .12s ease;
+}
+
+.wfp.has-active .wfp-floor-light {
+  opacity: 1;
+}
+
+.wfp.is-leaving .wfp-floor-light,
+.wfp.is-leaving .wfp-shade {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wfp-shade,
+  .wfp-shade i,
+  .wfp-floor-light {
+    transition: none;
+  }
+}
+
+/* Avoid seams where independently composited dim panels meet. */
+.wfp-shade {
+  display: none;
+}
+
+.wfp::after {
+  display: block;
+  background: rgba(4, 10, 16, .16);
+}
+
+.wfp-floor-light {
+  box-shadow: none;
+  border-top: 1px solid rgba(255, 255, 255, .8);
+  border-bottom: 1px solid rgba(255, 255, 255, .8);
+  box-sizing: border-box;
+}
+
+.wfp-bar-line {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65));
+}
+
+.wfp-floor-effect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid var(--floor-glow);
+  background: color-mix(in srgb, var(--floor-glow) 32%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--floor-glow) 40%, transparent), inset 0 0 10px color-mix(in srgb, var(--floor-glow) 25%, transparent);
+  opacity: 0;
+  transition: transform .22s ease, width .22s ease, height .22s ease, opacity .22s ease, border-color 1.6s ease, background 1.6s ease;
+}
+
+.wfp.has-active .wfp-floor-effect {
+  opacity: 1;
+}
+
+.wfp.is-leaving .wfp-floor-effect {
+  opacity: 0;
+}
+
+.wfp-time {
+  position: absolute;
+  top: 20px;
+  left: 90%;
+  transform: translateX(-50%);
+  z-index: 26;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #fffffff2;
+  box-shadow: 0 8px 28px #0003;
+}
+
+.wfp-time button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: transparent;
+  color: #2a2019;
+  cursor: pointer;
+}
+
+.wfp-time button[aria-pressed="true"] {
+  background: #2a2019;
+  color: #faf7f2;
+}
+
+.wfp-time button:focus-visible {
+  outline: 2px solid #a8864f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wfp-floor-effect {
+    transition: none;
+  }
+}
+
+/* Always-on pointer repulsion for decorative floor labels. */
+.wfp-tick {
+  transform: translate3d(var(--repel-x, 0px), calc(-50% + var(--repel-y, 0px)), 0);
+  transition: transform .18s ease-out, color .12s, opacity .12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wfp-tick {
+    transform: translateY(-50%);
+    transition: none;
+  }
+}
+/* Move panel numbers independently of their stationary buttons. */
+.wfp-panel-floors button {
+  position: relative;
+}
+
+.wfp-floor-label {
+  display: inline-block;
+  pointer-events: none;
+  transform: translate3d(var(--repel-x, 0px), var(--repel-y, 0px), 0);
+  transition: transform .18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wfp-floor-label {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The model shares the cover-fitted reference plane with floor controls. */
+.wfp-model, .wfp-model-canvas { position: absolute; inset: 0; pointer-events: none; }
+.wfp-model-canvas { opacity: 0; }
+.wfp-model-canvas canvas { display: block; width: 100%; height: 100%; }
+.wfp-model.is-ready .wfp-model-canvas { opacity: 1; }
+.wfp-model.is-ready > .tod-background { visibility: hidden; }

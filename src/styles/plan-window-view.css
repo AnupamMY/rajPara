@@ -1,0 +1,103 @@
+/* A fitted drawing and eye markers, following the 67Avenue plan page. */
+.pw-page { background: #fff; }
+.pw-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 116px 32px 116px;
+  overflow: hidden;
+}
+.pw-plan {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, calc(max(0px, 100dvh - 232px) * 2.204));
+}
+.pw-plan > img { display: block; width: 100%; height: auto; user-select: none; }
+.pw-eye {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(28px, 3.5vw, 48px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #c1aa90;
+  border-radius: 50%;
+  background: rgba(29, 25, 21, .88);
+  color: #fcfaf8;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pw-eye svg { width: 48%; height: 48%; }
+.pw-eye:hover, .pw-eye[aria-pressed=true] { background: #695441; }
+.pw-eye:focus-visible { outline: 2px solid #b08d57; outline-offset: 4px; }
+.pw-status { position: absolute; margin: 0; font: 10px system-ui; letter-spacing: .1em; color: #695441; }
+.pw-announcement { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:700px) {
+  .pw-stage { padding: 100px 16px 108px; }
+  .pw-plan { width: min(100%, calc(max(0px, 100dvh - 208px) * 2.204)); }
+}
+@media(max-height:500px) and (min-width:701px) {
+  .pw-stage { padding-top: 80px; padding-bottom: 90px; }
+  .pw-plan { width: min(100%, calc(max(0px, 100dvh - 170px) * 2.204)); }
+}
+/* Same soft expanding ring as the 67Avenue plan eyes. */
+.pw-eye::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -10%;
+  border: 1px solid rgba(193, 170, 144, .55);
+  border-radius: 50%;
+  animation: pw-eye-pulse 2.2s ease-out infinite;
+}
+.pw-eye:hover { background: #1d1915; color: #c1aa90; }
+@keyframes pw-eye-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  70%, 100% { transform: scale(1.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-eye::after { animation: none; }
+}
+/* Exact SVG eyelid and squeeze animation from 67Avenue. */
+.pw-icon-eye__lid {
+  transform-box: view-box;
+  transform-origin: 50% 0%;
+  animation: pw-eye-blink 2s cubic-bezier(.37, 0, .63, 1) infinite;
+}
+
+.pw-icon-eye__shape {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: pw-eye-squeeze 2s cubic-bezier(.37, 0, .63, 1) infinite;
+}
+
+.pw-icon-eye:hover .pw-icon-eye__lid,
+.pw-icon-eye:hover .pw-icon-eye__shape,
+button:is(:hover, :focus-visible) .pw-icon-eye__lid,
+button:is(:hover, :focus-visible) .pw-icon-eye__shape,
+a:is(:hover, :focus-visible) .pw-icon-eye__lid,
+a:is(:hover, :focus-visible) .pw-icon-eye__shape {
+  animation: none;
+  transform: scale(1);
+}
+
+@keyframes pw-eye-blink {
+  0%, 30%, 70%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0); }
+}
+
+@keyframes pw-eye-squeeze {
+  0%, 30%, 70%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04, .92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-icon-eye__lid,
+  .pw-icon-eye__shape { animation: none; }
+}
+

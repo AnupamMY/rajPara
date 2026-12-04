@@ -1,0 +1,465 @@
+/* Purpose-grouped panorama controls. */
+body .tour-brand-bar {
+    height: 96px;
+    background: rgba(30, 58, 47, .85);
+    border: 0;
+    backdrop-filter: blur(12px);
+    padding: 10px 30px
+}
+
+body .project-brand img {
+    width: 112px;
+    height: 76px;
+    object-fit: contain;
+    padding: 4px
+}
+
+body .project-brand>span {
+    font-size: 24px
+}
+
+body .experience-actions {
+    top: 29px
+}
+
+body .capsule-nav {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none
+}
+
+body .capsule-nav__item {
+    color: var(--brand-forest);
+    text-shadow: 0 1px 3px #ffffffed, 0 0 10px #fff
+}
+
+body .capsule-nav__item.is-active {
+    color: #fff;
+    text-shadow: none
+}
+
+body .capsule-nav__item:hover:not(.is-active):not(:disabled) {
+    background: rgba(255, 255, 255, .7);
+    color: var(--brand-forest)
+}
+
+body .capsule-nav__item::before {
+    background: var(--accent-brass)
+}
+
+body .outlook-experience {
+    --view-glass: rgba(255, 255, 255, .93);
+    --view-ink: #1F2421;
+    --view-muted: #5E6660;
+    --view-line: #E6DFD3
+}
+
+body .outlook-experience.is-night {
+    --view-glass: rgba(30, 58, 47, .88);
+    --view-ink: #FFFFFF;
+    --view-muted: #A9B8AE;
+    --view-line: rgba(230, 223, 211, .3)
+}
+
+body .outlook-experience .outlook-time {
+    top: 26px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    animation: page-arrive .7s ease both;
+    border-radius: 40px;
+    padding: 5px;
+    background: var(--view-glass);
+    border: 1px solid var(--view-line);
+    box-shadow: 0 4px 18px #1e3a2f0c;
+    backdrop-filter: blur(16px)
+}
+
+body .outlook-experience .outlook-time button {
+    color: var(--view-muted);
+    border-radius: 30px;
+    padding: 12px 20px;
+    box-shadow: none
+}
+
+body .outlook-experience .outlook-time button[aria-pressed=true] {
+    background: #1E3A2F;
+    color: #FFFFFF;
+    box-shadow: none
+}
+
+body .outlook-experience.is-night .outlook-time button[aria-pressed=true] {
+    background: #2A4D3F;
+    box-shadow: inset 0 0 0 1px #B08D57
+}
+
+body .outlook-floor-panel {
+    position: absolute;
+    left: 30px;
+    bottom: 118px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--view-glass);
+    border: 1px solid var(--view-line);
+    border-radius: 10px;
+    padding: 15px 16px 15px 20px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 18px #1e3a2f0c;
+    color: var(--view-ink)
+}
+
+body .outlook-floor-panel::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 16px;
+    bottom: 16px;
+    width: 2px;
+    background: #B08D57
+}
+
+body .outlook-floor-panel .outlook-floor-trigger {
+    position: static;
+    display: block;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+    text-align: left;
+    color: var(--view-ink);
+    min-width: 150px
+}
+
+body .outlook-floor-panel .outlook-floor-trigger strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--view-ink);
+    margin: 0 0 7px;
+    text-transform: capitalize
+}
+
+body .outlook-floor-panel .outlook-floor-trigger small {
+    display: block;
+    color: var(--view-muted);
+    font-size: 8px;
+    letter-spacing: .1em;
+    text-transform: uppercase
+}
+
+body .floor-step-controls {
+    display: grid;
+    gap: 5px;
+    border-left: 1px solid var(--view-line);
+    padding-left: 12px
+}
+
+body .floor-step-controls button {
+    height: 25px;
+    width: 30px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--view-ink);
+    font-size: 15px
+}
+
+body .floor-step-controls button:hover:not(:disabled) {
+    background: #B08D571a
+}
+
+body .outlook-experience .panorama-zoom {
+    top: auto;
+    right: 30px;
+    bottom: 90px;
+    z-index: 4;
+    display: flex;
+    /* flex-direction: row; */
+    gap: 8px
+}
+
+body .outlook-experience .panorama-zoom button {
+    width: 38px;
+    height: 38px;
+    background: var(--view-glass);
+    border: 1px solid var(--view-line);
+    color: var(--view-ink);
+    border-radius: 50%;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 4px 18px #1e3a2f0c
+}
+
+body .outlook-experience .panorama-message {
+    inset: auto;
+    top: auto;
+    left: auto;
+    right: 30px;
+    bottom: 179px;
+    transform: none;
+    z-index: 3;
+    padding: 10px 14px;
+    background: var(--view-glass);
+    border: 1px solid var(--view-line);
+    color: var(--view-ink);
+    font-size: 10px;
+    box-shadow: none;
+    border-radius: 8px;
+    max-width: 280px
+}
+
+body .outlook-experience.is-night .floor-dialog {
+    background: rgba(30, 58, 47, .98);
+    border-color: var(--view-line);
+    color: #fff
+}
+
+body .outlook-experience.is-night .floor-dialog h2 {
+    color: #fff
+}
+
+body .outlook-experience.is-night .floor-dialog .dialog-topline>button,
+body .outlook-experience.is-night .floor-dialog .eyebrow,
+body .outlook-experience.is-night .floor-dialog nav button {
+    color: #A9B8AE
+}
+
+body .outlook-experience.is-night .floor-dialog nav button {
+    border-color: var(--view-line)
+}
+
+body .outlook-experience.is-night .floor-dialog nav button[aria-pressed=true] {
+    background: #2A4D3F;
+    color: #fff
+}
+
+body:has(.outlook-experience.is-night) .capsule-nav__item {
+    color: #d9e3dd;
+    text-shadow: 0 1px 5px #10251f
+}
+
+body:has(.outlook-experience.is-night) .capsule-nav__item.is-active {
+    color: #fff;
+    text-shadow: none
+}
+
+body:has(.outlook-experience.is-night) .capsule-nav__item:hover:not(.is-active) {
+    background: #1e3a2f99;
+    color: #fff
+}
+
+@media(max-width:700px) {
+    body .tour-brand-bar {
+        height: 88px;
+        padding: 7px 16px
+    }
+
+    body .project-brand {
+        gap: 8px
+    }
+
+    body .project-brand img {
+        width: 88px;
+        height: 65px
+    }
+
+    body .project-brand>span {
+        font-size: 19px
+    }
+
+    body .project-brand small {
+        font-size: 5px
+    }
+
+    body .experience-actions {
+        top: 27px
+    }
+
+    body .experience-actions>button[aria-label="Toggle fullscreen"] {
+        display: none
+    }
+
+    body .outlook-experience .outlook-time {
+        top: 106px;
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100% - 32px);
+        padding: 4px
+    }
+
+    body .outlook-experience .outlook-time button {
+        padding: 11px 15px;
+        font-size: 10px;
+        gap: 7px
+    }
+
+    body .outlook-floor-panel {
+        left: 16px;
+        bottom: 110px;
+        gap: 12px;
+        padding: 12px 10px 12px 20px;
+        max-width: calc(100% - 110px)
+    }
+
+    body .outlook-floor-panel .outlook-floor-trigger {
+        min-width: 0
+    }
+
+    body .outlook-floor-panel .outlook-floor-trigger strong {
+        font-size: 14px;
+        max-width: 175px;
+        line-height: 1.3
+    }
+
+    body .outlook-floor-panel .outlook-floor-trigger small {
+        font-size: 7px;
+        line-height: 1.6
+    }
+
+    body .floor-step-controls {
+        padding-left: 8px
+    }
+
+    body .floor-step-controls button {
+        height: 23px;
+        width: 25px
+    }
+
+    body .outlook-experience .panorama-zoom {
+        right: 16px;
+        bottom: 114px;
+        gap: 7px;
+        flex-direction: column
+    }
+
+    body .outlook-experience .panorama-zoom button {
+        width: 34px;
+        height: 34px
+    }
+
+    body .outlook-experience .panorama-message {
+        right: 16px;
+        bottom: 203px;
+        max-width: calc(100% - 32px)
+    }
+}
+
+@media(max-height:500px) and (min-width:701px) {
+    body .tour-brand-bar {
+        height: 78px;
+        padding-top: 5px;
+        padding-bottom: 5px
+    }
+
+    body .project-brand img {
+        width: 94px;
+        height: 64px
+    }
+
+    body .experience-actions {
+        top: 21px
+    }
+
+    body .outlook-experience .outlook-time {
+        top: 92px
+    }
+
+    body .outlook-floor-panel {
+        bottom: 106px;
+        padding-top: 10px;
+        padding-bottom: 10px
+    }
+
+    body .outlook-experience .panorama-zoom {
+        bottom: 112px
+    }
+}
+
+/* Transparent top bar; retain the forest surface on the bottom dock. */
+body .tour-brand-bar {
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+    box-shadow: none
+}
+
+body .tour-brand,
+body .project-brand>span {
+    color: var(--brand-forest);
+    text-shadow: 0 1px 3px #ffffffcc
+}
+
+body .tour-brand small {
+    color: var(--text-muted)
+}
+
+body .experience-actions button {
+    background: rgba(255, 255, 255, .93);
+    color: var(--brand-forest);
+    border-color: var(--border-sand)
+}
+
+body .capsule-nav {
+    background: var(--brand-forest);
+    border: 1px solid var(--brand-forest);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 22px #1E3A2F1a
+}
+
+body .capsule-nav__item {
+    color: var(--text-on-dark);
+    text-shadow: none
+}
+
+body .capsule-nav__item.is-active {
+    color: #fff;
+    text-shadow: none
+}
+
+body .capsule-nav__item:hover:not(.is-active):not(:disabled) {
+    background: var(--brand-forest-hover);
+    color: #fff
+}
+
+body:has(.outlook-experience.is-night) .tour-brand,
+body:has(.outlook-experience.is-night) .project-brand>span {
+    color: #fff;
+    text-shadow: 0 1px 5px #1E3A2F
+}
+
+body:has(.outlook-experience.is-night) .tour-brand small {
+    color: var(--text-on-dark)
+}
+
+body:has(.outlook-experience.is-night) .experience-actions button {
+    background: rgba(30, 58, 47, .88);
+    color: #fff;
+    border-color: #E6DFD34d
+}
+
+/* The floor list expands within its anchored card, rather than a modal drawer. */
+body .outlook-floor-panel{display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden}
+body .outlook-floor-summary{display:flex;align-items:center;justify-content:space-between;gap:20px}
+body .outlook-floor-panel .outlook-floor-trigger{flex:1;cursor:pointer}
+body .outlook-floor-panel .outlook-floor-trigger small::after{content:' · SELECT FLOOR';color:var(--view-muted);letter-spacing:.04em}
+body .outlook-floor-expansion{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+body .outlook-floor-panel.is-expanded .outlook-floor-expansion{grid-template-rows:1fr;opacity:1}
+body .outlook-floor-expansion-inner{min-height:0;overflow:hidden}
+body .outlook-floor-list{max-height:min(42dvh,340px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--view-line)}
+body .outlook-floor-list>p{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--view-muted);margin:0;padding:6px 10px 12px}
+body .outlook-floor-list button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 10px;border:0;border-left:2px solid transparent;border-radius:3px;background:transparent;color:var(--view-muted);text-align:left;text-transform:capitalize;font-size:11px;transition:background .2s,color .2s,border-color .2s}
+body .outlook-floor-list button:hover{background:#B08D5714;color:var(--view-ink)}
+body .outlook-floor-list button[aria-pressed=true]{background:#B08D5720;color:var(--view-ink);border-left-color:var(--accent-brass)}
+body .outlook-floor-list button>span:last-child{font-size:8px;color:var(--accent-brass)}
+@media(max-width:700px){body .outlook-floor-summary{gap:12px}body .outlook-floor-panel .outlook-floor-trigger small::after{content:''}body .outlook-floor-list{max-height:min(38dvh,290px)}body .outlook-floor-list button{font-size:10px;padding:10px}}
+@media(max-height:500px) and (min-width:701px){body .outlook-floor-list{max-height:calc(100dvh - 230px)}}
+@media(prefers-reduced-motion:reduce){body .outlook-floor-expansion{transition:none}}

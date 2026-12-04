@@ -1,0 +1,1067 @@
+/* Forest and brass tour theme. Shared tokens live in variables.css. */
+
+body {
+    background: var(--bg);
+    color: var(--text)
+}
+
+body .tour-stage,
+body .location-page {
+    background: var(--bg-canvas)
+}
+
+body .tour-brand-bar {
+    inset: 0 0 auto;
+    top: 0;
+    height: 84px;
+    padding: 14px 30px;
+    background: var(--surface-white);
+    border-bottom: 1px solid var(--border-sand);
+    backdrop-filter: blur(16px)
+}
+
+body .tour-brand {
+    color: var(--text);
+    text-shadow: none
+}
+
+body .project-brand img {
+    background: transparent;
+    width: 64px;
+    height: 52px;
+    padding: 2px
+}
+
+body .project-brand>span {
+    font-size: 23px;
+    letter-spacing: .025em
+}
+
+body .tour-brand small {
+    color: var(--muted);
+    font-size: 7px
+}
+
+body .experience-actions {
+    top: 22px;
+    right: 30px
+}
+
+body .experience-actions button {
+    background: #fff;
+    color: var(--text-primary);
+    border: 1px solid var(--border-sand);
+    backdrop-filter: none;
+    border-radius: 7px;
+    box-shadow: none;
+    height: 38px;
+    min-width: 38px
+}
+
+body .experience-actions button:hover {
+    background: var(--accent-brass-light);
+    border-color: var(--accent-brass)
+}
+
+body .experience-actions .explore-trigger {
+    border-radius: 7px;
+    font-size: 11px
+}
+
+body .capsule-nav {
+    height: 62px;
+    width: min(610px, calc(100% - 32px));
+    bottom: 20px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    border-radius: 9px;
+    padding: 5px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 22px #1E3A2F0e
+}
+
+body .capsule-nav__item,
+body .capsule-nav__item.is-active {
+    height: 50px;
+    flex-grow: 1;
+    border-radius: 5px;
+    color: var(--text-muted);
+    gap: 5px
+}
+
+body .capsule-nav__item::before {
+    background: var(--accent-brass-light);
+    border: 0;
+    border-radius: 5px
+}
+
+body .capsule-nav__item.is-active {
+    color: var(--accent-brass-text)
+}
+
+body .capsule-nav__item:hover:not(.is-active):not(:disabled) {
+    background: var(--surface-sunken);
+    color: var(--text-primary)
+}
+
+body .capsule-nav__label,
+body .capsule-nav__item.is-active .capsule-nav__label {
+    font-size: 10px
+}
+
+body .capsule-nav__icon {
+    width: 18px;
+    height: 18px
+}
+
+body .eyebrow {
+    color: var(--accent-brass-text);
+    letter-spacing: .15em
+}
+
+body .tour-vignette {
+    background: none
+}
+
+body .tour-heading {
+    top: 110px;
+    left: 30px;
+    max-width: 380px;
+    background: var(--surface-white);
+    padding: 22px 26px;
+    border: 1px solid var(--border-sand);
+    border-radius: 5px;
+    text-shadow: none
+}
+
+body .tour-heading h1 {
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    color: var(--text-primary)
+}
+
+body .tour-subtitle {
+    color: var(--text-muted)
+}
+
+body .angle-control {
+    left: 30px;
+    bottom: 122px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    border-radius: 6px;
+    padding: 16px 20px
+}
+
+body .angle-control>div {
+    margin-top: 8px;
+    gap: 20px
+}
+
+body .angle-control button {
+    background: #fff;
+    color: var(--brand-forest);
+    border: 1px solid var(--border-sand);
+    backdrop-filter: none;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    font-size: 15px
+}
+
+body .angle-control p,
+body .angle-control small {
+    color: var(--text-muted)
+}
+
+body .tour-corner-note {
+    bottom: 38px;
+    color: var(--text-primary);
+    background: var(--surface-white);
+    padding: 10px 14px;
+    border-radius: 4px
+}
+
+body .tour-corner-note span {
+    color: var(--text-muted)
+}
+
+body .tour-status,
+body .experience-notice {
+    color: var(--text-primary);
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    box-shadow: 0 4px 24px #1E3A2F0d
+}
+
+body .tour-image-stage {
+    background: var(--bg-canvas)
+}
+
+body .tour-placeholder h2 {
+    color: var(--text-primary);
+    font-size: 30px
+}
+
+body .tour-placeholder>p {
+    color: var(--text-muted)
+}
+
+body .placeholder-label {
+    color: var(--accent-brass-text);
+    border-color: var(--border-sand)
+}
+
+body .placeholder-orbit {
+    opacity: .1
+}
+
+body .scene-panel {
+    background: var(--surface-white);
+    border-color: var(--border-sand);
+    box-shadow: 0 4px 24px #1E3A2F0d;
+    backdrop-filter: blur(12px);
+    border-radius: 6px
+}
+
+body .scene-panel-toggle {
+    color: var(--text-primary)
+}
+
+body .scene-panel nav button {
+    color: var(--text-muted)
+}
+
+body .scene-panel nav button:hover {
+    color: var(--text-primary);
+    background: var(--accent-brass-light)
+}
+
+body .scene-panel nav button[aria-pressed=true] {
+    color: var(--accent-brass-text);
+    border-color: var(--border-sand);
+    background: var(--accent-brass-light)
+}
+
+body .scene-number {
+    color: var(--text-muted)
+}
+
+body .scene-indicator {
+    border-color: var(--accent-brass)
+}
+
+body .scene-panel nav button[aria-pressed=true] .scene-indicator {
+    background: var(--accent-brass);
+    border-color: var(--accent-brass);
+    box-shadow: none
+}
+
+body .tour-tools button {
+    background: #fff;
+    color: var(--text-primary);
+    border-color: var(--border-sand);
+    backdrop-filter: none
+}
+
+body .drawing-experience {
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 24px;
+    padding: 108px 28px 108px;
+    background: var(--bg-canvas)
+}
+
+body .drawing-sidebar {
+    background: #fff;
+    border: 1px solid var(--border-sand);
+    border-radius: 5px;
+    padding: 22px 20px;
+    overflow: auto
+}
+
+body .drawing-sidebar h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin: 14px 0
+}
+
+body .drawing-intro {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 24px
+}
+
+body .drawing-sidebar>.eyebrow {
+    font-size: 8px;
+    color: var(--text-muted)
+}
+
+body .drawing-tabs {
+    gap: 20px;
+    border-color: var(--border-sand)
+}
+
+body .drawing-tabs button {
+    color: var(--text-muted);
+    font-size: 11px
+}
+
+body .drawing-tabs button[aria-pressed=true] {
+    color: var(--accent-brass-text);
+    border-color: var(--accent-brass)
+}
+
+body .drawing-list button {
+    border-color: var(--border-sand);
+    color: var(--text-muted);
+    padding: 17px 0;
+    font-size: 11px
+}
+
+body .drawing-list button[aria-pressed=true],
+body .drawing-list button:hover {
+    color: var(--accent-brass-text)
+}
+
+body .drawing-list button[aria-pressed=true]>span:last-child {
+    color: var(--accent-brass)
+}
+
+body .drawing-sidebar-foot {
+    color: var(--text-muted);
+    font-size: 8px
+}
+
+body .drawing-board {
+    border: 1px solid var(--border-sand);
+    border-radius: 5px;
+    box-shadow: 0 3px 18px #1E3A2F05
+}
+
+body .drawing-board-title,
+body .drawing-board-footer {
+    background: #fff;
+    color: var(--text-muted)
+}
+
+body .drawing-board-title {
+    padding: 18px 22px
+}
+
+body .drawing-board-title>span:first-child {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: var(--text-primary)
+}
+
+body .drawing-board-title>span:last-child {
+    color: var(--accent-brass-text)
+}
+
+body .drawing-paper {
+    padding: 18px;
+    background: #fff
+}
+
+body .drawing-board-footer>span {
+    color: var(--text-muted)
+}
+
+body .outlook-shade {
+    background: none
+}
+
+body .outlook-title {
+    top: 110px;
+    left: 30px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    border-radius: 5px;
+    padding: 20px 24px;
+    pointer-events: none
+}
+
+body .outlook-title>.eyebrow {
+    font-size: 8px;
+    margin: 0 0 9px
+}
+
+body .outlook-title h1 {
+    font-size: 32px;
+    font-family: Georgia, serif;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    margin: 0;
+    color: var(--text-primary)
+}
+
+body .outlook-title>p:last-child {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin: 10px 0 0
+}
+
+body .outlook-location {
+    left: 30px;
+    bottom: 125px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    border-radius: 5px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-primary);
+    gap: 12px
+}
+
+body .outlook-location-line {
+    height: 30px;
+    background: var(--accent-brass-text)
+}
+
+body .outlook-location small {
+    color: var(--text-muted);
+    font-size: 8px
+}
+
+body .outlook-time {
+    right: 30px;
+    top: 110px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-sand);
+    box-shadow: 0 2px 14px #1E3A2F0a;
+    border-radius: 6px;
+    padding: 4px;
+    backdrop-filter: blur(12px)
+}
+
+body .outlook-time button {
+    color: var(--text-muted);
+    border-radius: 4px;
+    padding: 11px 16px
+}
+
+body .outlook-time button[aria-pressed=true] {
+    color: var(--accent-brass-text);
+    background: var(--accent-brass-light)
+}
+
+body .outlook-floor-trigger {
+    right: 30px;
+    bottom: 125px;
+    background: var(--surface-white);
+    border-color: var(--border-sand);
+    border-radius: 5px;
+    padding: 14px 18px
+}
+
+body .outlook-floor-trigger>span:first-child {
+    color: var(--text-muted)
+}
+
+body .outlook-floor-trigger strong {
+    color: var(--text-primary);
+    font-size: 14px
+}
+
+body .outlook-floor-trigger>span:last-child {
+    color: var(--accent-brass-text)
+}
+
+body .outlook-floor-trigger:hover {
+    background: #fff;
+    border-color: var(--accent-brass)
+}
+
+body .panorama-arrows button,
+body .panorama-zoom button {
+    background: var(--surface-white);
+    color: var(--text-primary);
+    border: 1px solid var(--border-sand);
+    backdrop-filter: none;
+    box-shadow: 0 2px 12px #1E3A2F08
+}
+
+body .panorama-arrows span {
+    background: var(--surface-white);
+    color: var(--text-muted);
+    text-shadow: none;
+    padding: 8px 12px;
+    border-radius: 4px
+}
+
+body .outlook-experience .panorama-arrows {
+    bottom: 117px
+}
+
+body .outlook-experience .panorama-zoom {
+    right: 30px
+}
+
+body .outlook-experience .panorama-message {
+    background: var(--surface-white);
+    color: var(--text-muted);
+    border: 1px solid var(--border-sand);
+    backdrop-filter: blur(8px)
+}
+
+body .panorama-message button {
+    background: var(--accent-brass-light);
+    color: var(--accent-brass-text);
+    border-color: var(--border-sand)
+}
+
+body dialog {
+    background: var(--surface-white);
+    border-color: var(--border-sand);
+    color: var(--text-primary)
+}
+
+body dialog::backdrop {
+    background: #1E3A2F4d;
+    backdrop-filter: blur(4px)
+}
+
+body .directory-dialog,
+body .floor-dialog {
+    background: var(--surface-white);
+    border-left: 1px solid var(--border-sand);
+    box-shadow: -10px 0 50px #1E3A2F0d
+}
+
+body .directory-dialog h2,
+body .guide-dialog h2,
+body .floor-dialog h2 {
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text-primary)
+}
+
+body .dialog-topline>button {
+    color: var(--text-muted)
+}
+
+body .directory-dialog .directory-group {
+    border-color: var(--border-sand)
+}
+
+body .directory-dialog strong {
+    font-size: 20px;
+    color: var(--text-primary)
+}
+
+body .directory-dialog small,
+body .directory-note {
+    color: var(--text-muted)
+}
+
+body .directory-dialog nav a>span:first-child {
+    color: var(--accent-brass-text)
+}
+
+body .directory-dialog nav a>span:last-child {
+    color: var(--accent-brass-text)
+}
+
+body .directory-dialog a[aria-current=page] strong,
+body .directory-dialog a:hover strong {
+    color: var(--accent-brass)
+}
+
+body .directory-dialog .directory-filters a {
+    color: var(--text-muted);
+    border-color: var(--border-sand);
+    background: var(--surface-sunken)
+}
+
+body .directory-dialog .directory-filters a:hover {
+    background: var(--accent-brass-light);
+    color: var(--accent-brass-text)
+}
+
+body .guide-dialog li {
+    color: var(--accent-brass-text)
+}
+
+body .guide-dialog li strong {
+    color: var(--text-primary)
+}
+
+body .guide-dialog li p {
+    color: var(--text-muted)
+}
+
+body .enter-tour {
+    color: var(--text-primary);
+    border-color: var(--accent-brass)
+}
+
+body .enter-tour span {
+    color: var(--accent-brass-text)
+}
+
+body .floor-dialog nav button {
+    color: var(--text-muted);
+    border-color: var(--border-sand)
+}
+
+body .floor-dialog nav button[aria-pressed=true] {
+    color: var(--accent-brass-text);
+    background: var(--accent-brass-light)
+}
+
+body .floor-dialog nav button:hover {
+    color: var(--text-primary)
+}
+
+body .location-callouts__card,
+body .landmark-legend,
+body .location-detail,
+body .location-landmark-detail {
+    background: var(--surface-white) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-sand) !important;
+    box-shadow: 0 3px 16px #1E3A2F10 !important;
+    backdrop-filter: blur(12px)
+}
+
+body .landmark-legend button,
+body .landmark-legend__title,
+body .landmark-legend__eyebrow,
+body .landmark-filter__label,
+body .location-detail>button {
+    color: var(--text-primary) !important
+}
+
+body .location-callouts__lines path {
+    stroke: var(--accent-brass) !important
+}
+
+body .location-callouts__lines circle {
+    fill: var(--accent-brass) !important;
+    stroke: #fff !important
+}
+
+body .location-detail p {
+    color: var(--text-muted)
+}
+
+body .landmark-panorama__loader {
+    background: var(--bg-canvas) !important;
+    color: var(--text-primary) !important
+}
+
+@media(max-width:900px) {
+    body .drawing-experience {
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 18px;
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    body .drawing-sidebar {
+        padding: 20px 16px
+    }
+
+    body .drawing-sidebar h1 {
+        font-size: 30px
+    }
+}
+
+@media(max-width:700px) {
+    body .tour-brand-bar {
+        height: 76px;
+        padding: 12px 16px
+    }
+
+    body .project-brand img {
+        width: 47px;
+        height: 42px
+    }
+
+    body .project-brand>span {
+        font-size: 18px
+    }
+
+    body .experience-actions {
+        top: 21px;
+        right: 16px;
+        gap: 6px
+    }
+
+    body .experience-actions button {
+        height: 34px;
+        min-width: 34px
+    }
+
+    body .experience-actions .explore-trigger {
+        padding: 0 12px
+    }
+
+    body .capsule-nav {
+        height: 62px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        width: calc(100% - 24px);
+        border-radius: 8px
+    }
+
+    body .capsule-nav__item,
+    body .capsule-nav__item.is-active {
+        height: 50px
+    }
+
+    body .capsule-nav__label,
+    body .capsule-nav__item.is-active .capsule-nav__label {
+        font-size: 8px
+    }
+
+    body .tour-heading {
+        top: 94px;
+        left: 16px;
+        padding: 16px 18px;
+        max-width: calc(100% - 32px)
+    }
+
+    body .tour-heading h1 {
+        font-size: 28px;
+        margin: 8px 0
+    }
+
+    body .angle-control {
+        left: 16px;
+        bottom: 108px;
+        padding: 12px 16px
+    }
+
+    body .angle-control p {
+        display: none
+    }
+
+    body .tour-corner-note {
+        display: none
+    }
+
+    body .scene-panel {
+        bottom: 105px;
+        left: 16px
+    }
+
+    body .drawing-experience {
+        display: flex;
+        padding: 92px 14px 94px;
+        gap: 12px
+    }
+
+    body .drawing-sidebar {
+        display: block;
+        padding: 14px 16px;
+        overflow: visible;
+        flex-shrink: 0
+    }
+
+    body .drawing-sidebar>.eyebrow {
+        display: none
+    }
+
+    body .drawing-sidebar h1 {
+        font-size: 27px;
+        margin: 0 0 10px
+    }
+
+    body .drawing-intro,
+    body .drawing-sidebar-foot {
+        display: none
+    }
+
+    body .drawing-tabs {
+        margin: 0 0 9px;
+        gap: 22px
+    }
+
+    body .drawing-tabs button {
+        padding: 7px 0;
+        font-size: 10px
+    }
+
+    body .drawing-list button {
+        padding: 9px 10px !important;
+        font-size: 9px;
+        border-color: var(--border-sand)
+    }
+
+    body .drawing-list button[aria-pressed=true] {
+        background: var(--accent-brass-light);
+        border-color: var(--accent-brass)
+    }
+
+    body .drawing-board-title {
+        padding: 12px 14px
+    }
+
+    body .drawing-board-title>span:first-child {
+        font-size: 15px
+    }
+
+    body .drawing-board-footer {
+        padding: 7px 10px
+    }
+
+    body .drawing-paper {
+        padding: 6px
+    }
+
+    body .outlook-title {
+        left: 16px;
+        top: 94px;
+        padding: 14px 18px
+    }
+
+    body .outlook-title h1 {
+        font-size: 27px
+    }
+
+    body .outlook-title>.eyebrow {
+        display: none
+    }
+
+    body .outlook-title>p:last-child {
+        font-size: 9px;
+        margin-top: 8px
+    }
+
+    body .outlook-time {
+        left: 16px;
+        right: auto;
+        top: auto;
+        bottom: 110px;
+        border-radius: 5px
+    }
+
+    body .outlook-time button {
+        padding: 10px 11px;
+        font-size: 9px
+    }
+
+    body .outlook-location {
+        left: 16px;
+        bottom: 178px;
+        padding: 11px 12px;
+        font-size: 12px;
+        gap: 9px
+    }
+
+    body .outlook-location small {
+        font-size: 6px;
+        max-width: 105px
+    }
+
+    body .outlook-floor-trigger {
+        right: 16px;
+        bottom: 178px;
+        padding: 12px 14px;
+        gap: 20px
+    }
+
+    body .outlook-floor-trigger strong {
+        font-size: 12px
+    }
+
+    body .outlook-experience .panorama-arrows {
+        left: auto;
+        right: 16px;
+        bottom: 114px;
+        transform: none
+    }
+
+    body .outlook-experience .panorama-zoom {
+        right: 16px
+    }
+
+    body .outlook-experience .panorama-arrows span {
+        display: none
+    }
+}
+
+@media(max-height:500px) and (min-width:701px) {
+    body .drawing-experience {
+        padding-top: 96px;
+        padding-bottom: 96px
+    }
+
+    body .drawing-sidebar h1 {
+        font-size: 27px
+    }
+
+    body .drawing-intro {
+        display: none
+    }
+
+    body .outlook-title {
+        top: 100px
+    }
+
+    body .outlook-title h1 {
+        font-size: 28px
+    }
+
+    body .outlook-time {
+        top: 100px
+    }
+
+    body .outlook-location,
+    body .outlook-floor-trigger {
+        bottom: 110px
+    }
+}
+
+
+/* Forest and brass brand surfaces; the viewing canvas remains light. */
+body .tour-brand-bar {
+    background: var(--brand-forest);
+    border-bottom-color: var(--brand-forest-hover)
+}
+
+body .tour-brand,
+body .project-brand>span {
+    color: var(--text-on-button)
+}
+
+body .tour-brand small {
+    color: var(--text-on-dark)
+}
+
+body .project-brand img {
+    background: var(--surface-white);
+    padding: 4px;
+    border-radius: 4px
+}
+
+body .experience-actions button {
+    background: transparent;
+    color: var(--text-on-button);
+    border-color: #A9B8AE55
+}
+
+body .experience-actions button:hover {
+    background: var(--brand-forest-hover);
+    border-color: var(--accent-brass)
+}
+
+body .capsule-nav {
+    background: var(--brand-forest);
+    border-color: var(--brand-forest);
+    box-shadow: 0 5px 22px #1E3A2F1a
+}
+
+body .capsule-nav__item {
+    color: var(--text-on-dark)
+}
+
+body .capsule-nav__item::before {
+    background: var(--accent-brass)
+}
+
+body .capsule-nav__item.is-active {
+    color: var(--text-on-button)
+}
+
+body .capsule-nav__item:hover:not(.is-active):not(:disabled) {
+    background: var(--brand-forest-hover);
+    color: var(--text-on-button)
+}
+
+body .drawing-viewport,
+body .drawing-paper {
+    background: var(--surface-sunken)
+}
+
+body .drawing-zoom button {
+    color: var(--brand-forest)
+}
+
+body .drawing-zoom button:hover {
+    background: var(--accent-brass-light)
+}
+
+body .drawing-tabs button[aria-pressed=true] {
+    border-color: var(--accent-brass);
+    color: var(--accent-brass-text)
+}
+
+body .drawing-list button>span:first-child {
+    color: var(--accent-brass-text)
+}
+
+body .drawing-list button[aria-pressed=true] {
+    color: var(--brand-forest)
+}
+
+body .drawing-board-title>span:last-child {
+    background: var(--accent-brass-light);
+    color: var(--accent-brass-text);
+    padding: 5px 9px;
+    border-radius: 20px
+}
+
+body .scene-panel nav button[aria-pressed=true] {
+    border-color: var(--accent-brass);
+    background: var(--accent-brass-light)
+}
+
+body .outlook-time button[aria-pressed=true] {
+    background: var(--accent-brass-light);
+    color: var(--accent-brass-text);
+    box-shadow: inset 0 0 0 1px var(--accent-brass)
+}
+
+body .floor-dialog nav button[aria-pressed=true] {
+    background: var(--accent-brass-light);
+    color: var(--accent-brass-text)
+}
+
+body .directory-dialog a[aria-current=page] strong {
+    color: var(--brand-forest)
+}
+
+body .panorama-message button {
+    background: var(--brand-forest);
+    border-color: var(--brand-forest);
+    color: var(--text-on-button)
+}
+
+body .panorama-message button:hover {
+    background: var(--brand-forest-hover)
+}
+
+body .landmark-legend button,
+body .landmark-legend__title,
+body .landmark-legend__eyebrow,
+body .landmark-filter__label {
+    color: var(--text-primary) !important
+}
+
+body .landmark-legend .is-open,
+body .landmark-legend .is-open button {
+    color: var(--accent-brass-text) !important
+}
+
+body .location-callouts__lines path {
+    stroke: var(--accent-brass) !important
+}
+
+body .location-callouts__lines circle {
+    fill: var(--accent-brass) !important;
+    stroke: var(--surface-white) !important
+}
+
+body .tour-placeholder .eyebrow,
+body .placeholder-label,
+body .scene-number {
+    color: var(--accent-brass-text)
+}

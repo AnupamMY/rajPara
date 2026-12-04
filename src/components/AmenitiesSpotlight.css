@@ -1,0 +1,485 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+.as-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0f1612;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ---------- picture + pins ---------- */
+.as-stage {
+  position: absolute;
+}
+
+.as-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.as-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.as-pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.as-pin:hover .as-pin-dot {
+  transform: scale(1.4);
+}
+
+.as-pin.is-on .as-pin-dot {
+  background: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.45), 0 0 24px rgba(255, 255, 255, 0.8);
+}
+
+.as-pin.is-on::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  animation: as-ring 2s ease-out infinite;
+}
+
+@keyframes as-ring {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+.as-pin-tip {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(15, 22, 18, 0.85);
+  font: 500 12px/1.2 Inter, sans-serif;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.as-pin:hover .as-pin-tip,
+.as-pin:focus-visible .as-pin-tip {
+  opacity: 1;
+}
+
+/* ---------- overlays ---------- */
+.as-logo {
+  position: absolute;
+  left: 32px;
+  top: 28px;
+  display: flex;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.as-logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.as-icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(15, 22, 18, 0.25);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.as-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.as-icon-btn svg,
+.as-cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.as-fullscreen {
+  position: absolute;
+  right: 32px;
+  top: 32px;
+}
+
+/* ---------- caption ---------- */
+.as-caption {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+.as-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.as-count-line {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.as-where {
+  margin-left: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.as-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(40px, 4.2vw, 64px);
+  line-height: 0.98;
+  color: #fff;
+  animation: as-rise 0.6s ease both;
+}
+
+@keyframes as-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.as-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.as-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #17211b;
+  font: 600 14px Inter, sans-serif;
+  cursor: pointer;
+  text-shadow: none;
+  transition: background 0.2s;
+}
+
+.as-cta:hover {
+  background: #f1ece2;
+}
+
+.as-segs {
+  display: flex;
+  gap: 2px;
+  margin-left: -4px;
+}
+
+.as-seg {
+  width: 26px;
+  height: 24px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.as-seg span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: height 0.2s, background 0.2s;
+}
+
+.as-seg:hover span {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.as-seg.is-on span {
+  height: 4px;
+  background: #fff;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .as-caption {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    bottom: 110px;
+  }
+
+  .as-logo {
+    left: 16px;
+    top: 16px;
+  }
+
+  .as-logo img {
+    height: 34px;
+  }
+
+  .as-fullscreen {
+    right: 16px;
+    top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .as-stage,
+  .as-title,
+  .as-pin.is-on::before {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Fit the existing Rajpara header and bottom capsule navigation. */
+.as-root .as-fullscreen {
+  top: 10px;
+  right: 28px;
+  z-index: 5
+}
+
+.as-root .as-caption {
+  bottom: 112px;
+  z-index: 4;
+  width: min(420px, calc(100% - 64px))
+}
+
+.as-root .as-cta {
+  font: 600 13px Inter, system-ui, sans-serif;
+  background: var(--accent-brass-light, #f3eee3);
+  color: var(--brand-forest, #1e3a2f)
+}
+
+.as-root .as-seg.is-on span {
+  background: var(--accent-brass, #b08d57)
+}
+
+.as-root .as-pin.is-on .as-pin-dot {
+  background: #ead4ad;
+  box-shadow: 0 0 0 5px #b08d5766, 0 0 24px #ead4ad99
+}
+
+.as-root .as-pin.is-on:before {
+  border-color: #ead4ad
+}
+
+.as-root .as-pin {
+  z-index: 2
+}
+
+.as-stage.is-placing {
+  cursor: crosshair
+}
+
+.as-stage.is-placing .as-pin {
+  pointer-events: none
+}
+
+.as-image-message,
+.as-fullscreen-message {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  max-width: 85%;
+  padding: 12px 18px;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: #183124ed;
+  color: #fff;
+  font-size: 12px;
+  text-align: center
+}
+
+.as-image-message button {
+  display: block;
+  margin: 8px auto 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #f3eee3;
+  color: #1e3a2f
+}
+
+.as-fullscreen-message {
+  top: 27%
+}
+
+.am-spotlight-host {
+  position: absolute;
+  inset: 0
+}
+
+.am-spotlight-tools {
+  position: absolute;
+  z-index: 7;
+  right: 28px;
+  top: 160px
+}
+
+.am-spotlight-tools .am-tool-toggle {
+  font-size: 11px !important;
+  backdrop-filter: blur(12px);
+  background: #fffffff0
+}
+
+.am-spotlight-tools .am-tool-toggle[aria-pressed=true] {
+  background: var(--brand-forest, #1e3a2f);
+  color: white
+}
+
+@media(max-width:760px) {
+  .as-root .as-caption {
+    left: 20px;
+    right: 20px;
+    bottom: 104px;
+    width: auto;
+    gap: 11px
+  }
+
+  .as-root .as-fullscreen {
+    right: 16px;
+    top: 96px
+  }
+
+  .as-root .as-title {
+    font-size: clamp(36px, 9vw, 54px)
+  }
+
+  .as-root .as-segs {
+    max-width: 100%;
+    gap: 1px
+  }
+
+  .as-root .as-seg {
+    flex: 1;
+    max-width: 26px;
+    min-width: 14px
+  }
+
+  .am-spotlight-tools {
+    right: 16px;
+    top: 150px
+  }
+
+  .am-spotlight-tools .am-tool-toggle {
+    max-width: 150px;
+    padding: 8px 10px
+  }
+
+  .as-root .as-where {
+    font-size: 10px;
+    letter-spacing: .08em
+  }
+}
+
+@media(max-height:560px) {
+  .as-root .as-caption {
+    bottom: 98px;
+    gap: 7px
+  }
+
+  .as-root .as-title {
+    font-size: 36px
+  }
+
+  .as-root .as-fullscreen {
+    top: 90px
+  }
+
+  .am-spotlight-tools {
+    top: 144px
+  }
+
+  .as-root .as-count {
+    font-size: 10px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .as-root .as-pin-dot,
+  .as-root .as-pin-tip,
+  .as-root .as-seg span {
+    transition: none
+  }
+}

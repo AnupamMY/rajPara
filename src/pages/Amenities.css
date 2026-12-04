@@ -1,0 +1,965 @@
+/* Rajpara amenities: the 67Avenue overview / labelled rails / panorama flow. */
+.am-page {
+    --am-green: var(--brand-forest, #1e3a2f);
+    --am-gold: var(--accent-brass, #b08d57);
+    position: relative;
+    min-height: 100svh;
+    padding: 100px 28px 108px;
+    background: var(--bg-canvas, #f5f2ec);
+    color: var(--text-primary, #1f2421);
+    box-sizing: border-box;
+    isolation: isolate
+}
+
+.am-page *,
+.am-page *:before,
+.am-page *:after {
+    box-sizing: border-box
+}
+
+.am-page button {
+    font: inherit;
+    cursor: pointer
+}
+
+.am-page button:disabled {
+    opacity: .45;
+    cursor: wait
+}
+
+.am-page :focus-visible {
+    outline: 2px solid var(--am-gold);
+    outline-offset: 4px
+}
+
+.am-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto 24px
+}
+
+.am-heading p {
+    color: var(--accent-brass-text, #8a6a2f);
+    font-size: 10px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    margin: 0 0 6px
+}
+
+.am-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 3vw, 46px);
+    line-height: 1.1;
+    font-weight: 400;
+    margin: 0 0 8px;
+    color: var(--am-green)
+}
+
+.am-heading span {
+    font-size: 12px;
+    color: var(--text-muted, #5e6660)
+}
+
+.am-tool-toggle,
+.am-back {
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 6px;
+    padding: 10px 15px;
+    background: #fffffff0;
+    color: var(--am-green);
+    font-size: 12px !important;
+    box-shadow: 0 3px 16px #1e3a2f0b
+}
+
+.am-tool-toggle[aria-pressed=true] {
+    background: var(--am-green);
+    color: white;
+    border-color: var(--am-green)
+}
+
+.am-tool-toggle:hover,
+.am-back:hover {
+    border-color: var(--am-gold)
+}
+
+.am-overview-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr) 176px;
+    align-items: center;
+    gap: 24px;
+    min-height: 340px;
+    max-width: 1600px;
+    margin: 0 auto
+}
+
+.am-drawing {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    aspect-ratio: 16/9;
+    box-shadow: 0 12px 44px #1e3a2f16;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 10px;
+    isolation: isolate;
+    background: var(--surface-sunken, #faf8f4)
+}
+
+.am-overview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px
+}
+
+.am-drawing.is-placing {
+    cursor: crosshair;
+    outline: 2px dashed var(--am-gold);
+    outline-offset: 5px
+}
+
+.am-drawing.is-placing .am-node {
+    pointer-events: none
+}
+
+.am-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 3;
+    min-width: 0
+}
+
+.am-rail--left {
+    grid-column: 1;
+    grid-row: 1
+}
+
+.am-rail--right {
+    grid-column: 3;
+    grid-row: 1
+}
+
+.am-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 62px;
+    width: 100%;
+    text-align: left;
+    padding: 9px;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 7px;
+    background: #fffffff5;
+    color: var(--am-green);
+    box-shadow: 0 4px 16px #1e3a2f09;
+    transition: border-color .2s, transform .2s
+}
+
+.am-card img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 4px
+}
+
+.am-card>span {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.45
+}
+
+.am-card i {
+    font-style: normal;
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--am-gold)
+}
+
+.am-card.is-hot {
+    border-color: var(--am-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px #b08d5720
+}
+
+.am-leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible
+}
+
+.am-leaders path {
+    fill: none;
+    stroke: #b08d5759;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition: stroke .2s
+}
+
+.am-leaders path.is-hot {
+    stroke: var(--am-gold);
+    stroke-width: 2
+}
+
+.am-node {
+    position: absolute;
+    z-index: 4;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    background: #1e3a2f44;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    box-shadow: 0 0 0 4px #b08d5733
+}
+
+.am-node>span {
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--am-gold);
+    box-shadow: 0 1px 8px #0004
+}
+
+.am-node:before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid #cfb686;
+    border-radius: 50%;
+    animation: am-pointer-pulse 2.2s ease-out infinite;
+    pointer-events: none
+}
+
+.am-node.is-hot {
+    background: var(--am-green);
+    box-shadow: 0 0 0 6px #b08d5755
+}
+
+.am-node small {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 9px;
+    border-radius: 4px;
+    background: var(--am-green);
+    color: white;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none
+}
+
+.am-node:hover small,
+.am-node:focus-visible small,
+.am-node.is-hot small {
+    opacity: 1;
+    visibility: visible
+}
+
+.am-overview-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted, #5e6660);
+    margin: 22px 0 0
+}
+
+.am-overview-error {
+    margin: 15px auto;
+    max-width: 650px;
+    padding: 12px;
+    background: white;
+    color: var(--am-green);
+    border-radius: 6px;
+    font-size: 12px
+}
+
+.am-overview-error button {
+    border: 0;
+    background: var(--accent-brass-light, #f3eee3);
+    color: var(--am-green);
+    padding: 6px 10px;
+    border-radius: 4px
+}
+
+.am-page.is-inside {
+    height: 100svh;
+    min-height: 480px;
+    padding: 0;
+    overflow: hidden;
+    background: #12271e
+}
+
+.am-panorama {
+    position: absolute;
+    inset: 0
+}
+
+.am-panorama canvas {
+    display: block
+}
+
+.am-tour-controls {
+    position: absolute;
+    z-index: 5;
+    left: 20px;
+    bottom: 102px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 180px;
+    max-height: calc(100% - 210px)
+}
+
+.am-back {
+    flex-shrink: 0;
+    text-align: left;
+    backdrop-filter: blur(12px)
+}
+
+.am-tour-menu {
+    background: #fffffff0;
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-sand, #e6dfd3);
+    padding: 7px 5px;
+    border-radius: 8px;
+    min-height: 0;
+    box-shadow: 0 8px 30px #0002
+}
+
+.am-tour-menu>p {
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-brass-text, #8a6a2f);
+    margin: 0 6px 5px
+}
+
+.am-tour-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-height: clamp(56px, 28svh, 230px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain
+}
+
+.am-tour-menu nav button {
+    text-align: left;
+    border: 0;
+    border-left: 2px solid transparent;
+    padding: 5px 6px;
+    background: transparent;
+    color: var(--am-green);
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    min-height: 28px;
+    flex-shrink: 0
+}
+
+.am-tour-menu nav button>span {
+    font-size: 9px;
+    color: var(--accent-brass-text, #8a6a2f);
+    margin-right: 6px;
+    font-variant-numeric: tabular-nums
+}
+
+.am-tour-menu nav button[aria-current] {
+    background: var(--accent-brass-light, #f3eee3);
+    border-left-color: var(--am-gold)
+}
+
+.am-tour-menu nav button:hover {
+    background: var(--surface-sunken, #faf8f4)
+}
+
+.am-view-title {
+    position: absolute;
+    z-index: 4;
+    left: 28px;
+    top: 96px;
+    font: 400 24px/1.3 Georgia, serif;
+    color: #fff;
+    text-shadow: 0 2px 12px #0008;
+    margin: 0;
+    pointer-events: none
+}
+
+.am-panorama-toggle {
+    position: absolute;
+    z-index: 6;
+    right: 20px;
+    top: 100px
+}
+
+.am-status {
+    position: absolute;
+    z-index: 8;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    max-width: min(90%, 420px);
+    padding: 16px 22px;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 8px;
+    background: #fffffff5;
+    color: var(--am-green);
+    font-size: 13px;
+    text-align: center;
+    box-shadow: 0 8px 28px #0002
+}
+
+.am-status button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--am-green);
+    color: #fff
+}
+
+.am-author {
+    position: fixed;
+    z-index: 42;
+    right: 20px;
+    bottom: 102px;
+    width: min(290px, calc(100vw - 32px));
+    max-height: calc(100svh - 235px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    background: #fffffff5;
+    color: var(--am-green);
+    box-shadow: 0 10px 40px #0002;
+    backdrop-filter: blur(14px)
+}
+
+.am-author header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px
+}
+
+.am-author h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600
+}
+
+.am-author header button {
+    border: 0;
+    border-radius: 4px;
+    background: var(--am-green);
+    color: white;
+    padding: 6px 9px;
+    font-size: 10px
+}
+
+.am-author label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 11px
+}
+
+.am-author select {
+    padding: 9px;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 4px;
+    background: var(--surface-sunken, #faf8f4);
+    color: var(--am-green);
+    font: inherit
+}
+
+.am-author p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-muted, #5e6660);
+    margin: 10px 0
+}
+
+.am-author .am-author-count {
+    font-size: 10px;
+    color: var(--accent-brass-text, #8a6a2f)
+}
+
+.am-author-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.am-author-actions button {
+    font-size: 10px;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 4px;
+    background: var(--surface-sunken, #faf8f4);
+    color: var(--am-green);
+    padding: 7px 9px
+}
+
+.am-author textarea {
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+    font: 10px/1.4 monospace;
+    resize: vertical;
+    border: 1px solid var(--border-sand, #e6dfd3);
+    border-radius: 4px
+}
+
+.am-storage-message {
+    position: fixed;
+    z-index: 45;
+    left: 50%;
+    bottom: 108px;
+    transform: translateX(-50%);
+    padding: 10px;
+    background: white;
+    color: var(--am-green);
+    border-radius: 5px;
+    font-size: 11px
+}
+
+@keyframes am-pointer-pulse {
+    0% {
+        transform: scale(.8);
+        opacity: .9
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0
+    }
+}
+
+@media(min-width:1500px) {
+    .am-overview-stage {
+        grid-template-columns: 190px minmax(0, 1fr) 190px;
+        gap: 30px
+    }
+
+    .am-card {
+        min-height: 70px
+    }
+
+    .am-card>span {
+        font-size: 12px
+    }
+}
+
+@media(max-width:1000px) {
+    .am-page {
+        padding: 96px 18px 104px
+    }
+
+    .am-overview-stage {
+        grid-template-columns: 142px minmax(0, 1fr) 142px;
+        gap: 16px;
+        min-height: 300px
+    }
+
+    .am-card {
+        padding: 7px;
+        min-height: 54px;
+        gap: 7px
+    }
+
+    .am-card img {
+        width: 30px;
+        height: 32px
+    }
+
+    .am-card>span {
+        font-size: 10px
+    }
+
+    .am-card i {
+        display: none
+    }
+
+    .am-rail {
+        gap: 8px
+    }
+}
+
+@media(max-width:700px) {
+    .am-page {
+        padding: 94px 14px 100px
+    }
+
+    .am-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 18px
+    }
+
+    .am-heading span {
+        font-size: 10px;
+        display: block;
+        max-width: 190px;
+        line-height: 1.5
+    }
+
+    .am-heading .am-tool-toggle {
+        max-width: 130px;
+        font-size: 10px !important;
+        padding: 8px 10px
+    }
+
+    .am-overview-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        min-height: 0
+    }
+
+    .am-drawing {
+        order: 0
+    }
+
+    .am-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding-bottom: 5px;
+        gap: 8px
+    }
+
+    .am-rail--left {
+        order: 1
+    }
+
+    .am-rail--right {
+        order: 2
+    }
+
+    .am-card {
+        width: 155px;
+        min-width: 155px;
+        min-height: 55px
+    }
+
+    .am-card>span {
+        font-size: 11px
+    }
+
+    .am-leaders {
+        display: none
+    }
+
+    .am-node {
+        width: 23px;
+        height: 23px;
+        margin: -11.5px 0 0 -11.5px
+    }
+
+    .am-node>span {
+        width: 8px;
+        height: 8px
+    }
+
+    .am-overview-hint {
+        font-size: 10px;
+        margin-top: 15px
+    }
+
+    .am-author {
+        right: 12px;
+        bottom: 94px;
+        width: 228px;
+        padding: 12px
+    }
+
+    .am-tour-controls {
+        left: 12px;
+        bottom: 94px;
+        width: 150px;
+        max-height: calc(100% - 205px)
+    }
+
+    .am-tour-menu nav {
+        max-height: clamp(56px, 24svh, 180px)
+    }
+
+    .am-tour-menu nav button {
+        font-size: 10px;
+        padding: 5px
+    }
+
+    .am-back {
+        font-size: 10px !important;
+        padding: 9px
+    }
+
+    .am-view-title {
+        top: 94px;
+        left: 16px;
+        font-size: 20px;
+        max-width: 45%
+    }
+
+    .am-panorama-toggle {
+        right: 12px;
+        top: 94px;
+        font-size: 10px !important;
+        max-width: 140px;
+        padding: 9px
+    }
+
+    .am-page.is-inside:has(.am-author) .am-tour-controls {
+        width: 130px
+    }
+
+    .am-page.is-inside:has(.am-author) .am-author {
+        width: calc(100vw - 165px);
+        min-width: 155px
+    }
+
+    .am-author-actions {
+        gap: 4px
+    }
+
+    .am-author-actions button {
+        font-size: 9px;
+        padding: 6px
+    }
+
+    .am-author p {
+        font-size: 10px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .am-node:before {
+        animation: none
+    }
+
+    .am-card,
+    .am-leaders path {
+        transition: none
+    }
+}
+
+.am-page {
+    height: 100svh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin
+}
+
+.am-page.is-inside {
+    overflow: hidden
+}
+
+/* The supplied podium cut is the main overview image, with labels above it. */
+@media(min-width:701px) {
+    .am-overview-stage .am-drawing {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        z-index: 0
+    }
+
+    .am-overview-stage .am-rail {
+        align-self: center
+    }
+
+    .am-overview-stage .am-rail--left {
+        margin-left: 12px
+    }
+
+    .am-overview-stage .am-rail--right {
+        margin-right: 12px
+    }
+}
+
+/* Match 67Avenue: a centred, edge-to-edge overview using cover sizing. */
+.am-page:not(.is-inside) {
+    height: 100svh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden
+}
+
+.am-page:not(.is-inside) .am-heading {
+    position: absolute;
+    top: 100px;
+    right: 20px;
+    z-index: 6;
+    margin: 0;
+    max-width: none;
+    pointer-events: none
+}
+
+.am-page:not(.is-inside) .am-heading>button {
+    pointer-events: auto;
+    backdrop-filter: blur(12px)
+}
+
+.am-page:not(.is-inside) .am-overview-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+    display: block;
+    margin: 0
+}
+
+.am-page:not(.is-inside) .am-overview-stage .am-drawing {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, 177.777778svh);
+    height: auto;
+    aspect-ratio: 16/9;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 0
+}
+
+.am-page:not(.is-inside) .am-overview-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0
+}
+
+.am-page:not(.is-inside) .am-overview-stage .am-rail {
+    position: absolute;
+    top: 156px;
+    bottom: 110px;
+    width: clamp(150px, 15vw, 190px);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 5px;
+    scrollbar-width: thin;
+    overscroll-behavior: contain
+}
+
+.am-page:not(.is-inside) .am-rail--left {
+    left: 18px;
+    right: auto
+}
+
+.am-page:not(.is-inside) .am-rail--right {
+    right: 18px;
+    left: auto
+}
+
+.am-page:not(.is-inside) .am-card {
+    min-width: 0;
+    flex-shrink: 0;
+    background: #fffffff0;
+    backdrop-filter: blur(12px)
+}
+
+.am-page:not(.is-inside) .am-leaders {
+    display: block
+}
+
+.am-page:not(.is-inside) .am-overview-error {
+    position: absolute;
+    z-index: 8;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: min(90%, 500px)
+}
+
+@media(max-width:700px) {
+    .am-page:not(.is-inside) .am-heading {
+        top: 94px;
+        right: 12px
+    }
+
+    .am-page:not(.is-inside) .am-overview-stage .am-rail {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        height: 60px;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 3px
+    }
+
+    .am-page:not(.is-inside) .am-rail--left {
+        bottom: 158px
+    }
+
+    .am-page:not(.is-inside) .am-rail--right {
+        bottom: 92px
+    }
+
+    .am-page:not(.is-inside) .am-card {
+        width: 156px;
+        min-width: 156px;
+        min-height: 50px
+    }
+
+    .am-page:not(.is-inside) .am-leaders {
+        display: none
+    }
+}
+
+@media(min-width:701px) and (max-height:650px) {
+    .am-page:not(.is-inside) .am-overview-stage .am-rail {
+        top: 142px;
+        bottom: 98px;
+        justify-content: flex-start
+    }
+
+    .am-page:not(.is-inside) .am-card {
+        min-height: 49px;
+        padding: 6px
+    }
+
+    .am-page:not(.is-inside) .am-rail {
+        gap: 6px
+    }
+}

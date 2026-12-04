@@ -1,0 +1,25 @@
+:root {
+ --brand-forest:#1E3A2F;
+ --brand-forest-hover:#2A4D3F;
+ --accent-brass:#B08D57;
+ --accent-brass-text:#8A6A2F;
+ --accent-brass-light:#F3EEE3;
+ --bg-canvas:#F5F2EC;
+ --surface-white:#FFFFFF;
+ --surface-sunken:#FAF8F4;
+ --border-sand:#E6DFD3;
+ --text-primary:#1F2421;
+ --text-muted:#5E6660;
+ --text-on-dark:#A9B8AE;
+ --plan-wall:#3A3F3B;
+ --plan-corridor:#EFE6D6;
+ --plan-core:#E3EAE5;
+ --text-on-button:#FFFFFF;
+ --bg:var(--bg-canvas);
+ --panel:var(--surface-white);
+ --accent:var(--accent-brass);
+ --text:var(--text-primary);
+ --muted:var(--text-muted);
+ --border:var(--border-sand);
+ color-scheme:light;
+}

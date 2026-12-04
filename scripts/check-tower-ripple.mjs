@@ -1,0 +1,56 @@
+﻿import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as THREE from 'three';
+import { createTowerRipple, makeFloors } from '../src/lib/towerRipple.js';
+const closeTo = (a,b) => assert(Math.abs(a-b)<1e-8, `${a} differs from ${b}`);
+const floor = y => ({ bottom:y, top:y+3, x:[-10,10], z:[-6,6] });
+const input = [floor(6),floor(0),floor(3)];
+const scene = new THREE.Scene();
+const ripple = createTowerRipple({scene, floors:input});
+const shells = [...ripple.object.children];
+assert.equal(scene.children.length,1); assert.equal(shells.length,3);
+assert.equal(input[0].bottom,6); // sorting cannot mutate the original hover data
+closeTo(shells[0].position.y,1.5);closeTo(shells[0].scale.x,20.3);closeTo(shells[0].scale.z,12.3);
+assert.equal(shells[0].geometry,shells[1].geometry);
+assert.equal(shells[0].material.toneMapped,false);assert.equal(shells[0].material.depthWrite,false);
+assert.equal(shells[0].material.uniforms.uFill.value.getHexString(),'e7be6e');
+ripple.update(.99);assert(shells.every(mesh=>!mesh.visible));
+ripple.update(1+.45);closeTo(shells[0].material.uniforms.uI.value,1);
+assert(shells[1].material.uniforms.uI.value>0);assert(shells[2].material.uniforms.uI.value>0);
+const staggered = createTowerRipple({scene,floors:input});
+staggered.update(1.02);assert(staggered.object.children[0].material.uniforms.uI.value>0);closeTo(staggered.object.children[1].material.uniforms.uI.value,0);staggered.dispose();
+ripple.update(1+.045+.45);closeTo(shells[1].material.uniforms.uI.value,1);
+const cycle=.9+2*.045+1.4;
+ripple.update(1+.9+2*.045+.5);assert(shells.every(mesh=>mesh.material.uniforms.uI.value===0&&!mesh.visible));
+ripple.update(1+cycle+.45);closeTo(shells[0].material.uniforms.uI.value,1);
+ripple.pause();ripple.update(1+.45);assert(shells.every(mesh=>!mesh.visible&&mesh.material.uniforms.uI.value===0));
+ripple.resume();ripple.update(1+.45);closeTo(shells[0].material.uniforms.uI.value,1);
+ripple.setVisible(false);assert.equal(ripple.object.visible,false);ripple.setVisible(true);assert.equal(ripple.object.visible,true);
+assert.doesNotThrow(()=>ripple.update(NaN));
+let disposedGeometry=0,disposedMaterials=0;
+shells[0].geometry.addEventListener('dispose',()=>disposedGeometry++);
+shells.forEach(mesh=>mesh.material.addEventListener('dispose',()=>disposedMaterials++));
+ripple.dispose();ripple.dispose();ripple.update(2);
+assert.equal(scene.children.length,0);assert.equal(disposedGeometry,1);assert.equal(disposedMaterials,3);
+const generated=makeFloors({bottom:0,top:12,count:4,footprint:{x:[-10,10],z:[-6,6]},podium:{top:6,x:[-15,15],z:[-8,8]}});
+assert.equal(generated.length,4);assert.deepEqual(generated[0].x,[-15,15]);assert.deepEqual(generated[2].x,[-10,10]);closeTo(generated.at(-1).top,12);
+assert.throws(()=>makeFloors({bottom:0,top:12,count:0,footprint:{x:[-1,1],z:[-1,1]}}));
+assert.throws(()=>createTowerRipple({scene,floors:input,duration:0}));
+assert.throws(()=>createTowerRipple({scene,floors:[{...floor(0),top:0}]}));
+// Exercise the actual tower lifecycle method without requiring WebGL or model downloads.
+const source=fs.readFileSync(new URL('../src/lib/tower-tour.js',import.meta.url),'utf8');
+const floorsCode=source.slice(source.indexOf('const slab ='),source.indexOf('/* ================= time of day')).replace('export const FLOORS','const FLOORS');
+const measured=new Function(floorsCode+'\nreturn FLOORS;')();
+assert.equal(measured.length,41);assert.equal(measured[0].id,'G');assert.equal(measured.at(-1).id,'T');
+const full=createTowerRipple({scene,floors:measured});assert.equal(full.object.children.length,41);full.dispose();
+const method=source.slice(source.indexOf('  _stepRipple(now) {'),source.indexOf('  _loop(now) {'));
+const Controller=new Function('return class {'+method+'}')();
+const controller=new Controller();const calls=[];
+controller.ready=true;controller.mode='overview';controller.ripple={pause:()=>calls.push('pause'),resume:()=>calls.push('resume'),update:t=>calls.push(t)};
+controller._stepRipple(10000);controller._stepRipple(11000);assert.deepEqual(calls,['resume',0,1]);
+controller.hovered={id:'24'};controller._stepRipple(12000);assert.equal(calls.at(-1),'pause');
+controller.hovered=null;controller._stepRipple(15000);assert.deepEqual(calls.slice(-2),['resume',0]);
+for(const mode of ['flat','flying','pano']){controller.mode=mode;controller._rippleActive=true;controller._stepRipple(16000);assert.equal(calls.at(-1),'pause');}
+controller.mode='overview';
+for(const field of ['photo','_lift','_introT0','_entering','current','external']){controller[field]={};controller._rippleActive=true;controller._stepRipple(17000);assert.equal(calls.at(-1),'pause');controller[field]=null;}
+console.log('PASS: gold timing, stagger / overlap, top pause / repeat, shared geometry disposal, 41 measured floors, and pause / restart across hover, intro, flight, panorama and flat tours.');

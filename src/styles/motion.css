@@ -1,0 +1,91 @@
+.route-frame {
+    width: 100%;
+    height: 100%;
+    animation: page-arrive .65s cubic-bezier(.22, 1, .36, 1) both
+}
+
+@keyframes page-arrive {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes content-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(16px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.tour-heading,
+.drawing-sidebar,
+.outlook-title {
+    animation: content-arrive .9s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.scene-panel,
+.outlook-time,
+.outlook-floor-trigger {
+    animation: content-arrive .9s .12s cubic-bezier(.22, 1, .36, 1) both
+}
+
+dialog[open] {
+    animation: content-arrive .55s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.directory-dialog[open],
+.floor-dialog[open] {
+    animation: panel-arrive .65s cubic-bezier(.22, 1, .36, 1) both
+}
+
+@keyframes panel-arrive {
+    from {
+        opacity: 0;
+        transform: translateX(35px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+::view-transition-old(root) {
+    animation: page-arrive .4s ease reverse both
+}
+
+::view-transition-new(root) {
+    animation: page-arrive .6s ease both
+}
+
+.capsule-nav__item,
+.experience-actions button,
+.viewer-controls button,
+.scene-panel nav button {
+    transition: background .35s ease, color .35s ease, border-color .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1)
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important
+    }
+}

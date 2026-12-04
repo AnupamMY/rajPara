@@ -1,0 +1,13 @@
+.wv-tour-canvas { position: absolute; inset: 0; overflow: hidden; }
+/* Reuse the original white picker card, typography, floor grid and time pill. */
+.wv-tour-controls {
+  --wfp-ink: #14231c;
+  --wfp-green: #1e3a2f;
+  --wfp-serif: 'Cormorant Garamond', Georgia, serif;
+}
+.wv-tour-controls .wfp-panel-floors button:disabled { opacity: .45; cursor: wait; }
+.wv-tour-controls button:focus-visible { outline: 2px solid #a8864f; outline-offset: 3px; }
+.wv-tour-status { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); padding: 14px 20px; border-radius: 8px; background: #13231de6; color: #fff; }
+.wv-tour-progress { position: absolute; right: 24px; top: 35%; height: 30%; width: 3px; background: #ffffff40; pointer-events: none; }
+.wv-tour-progress span { display: block; height: 100%; background: #e4bc76; transform: scaleY(var(--flight-progress, 0)); transform-origin: bottom; }
+@media(max-width:700px) { .wv-tour-progress { right: 12px; } }
