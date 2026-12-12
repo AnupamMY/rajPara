@@ -2,6 +2,20 @@
 // Crops and points use source-image pixels; headingTargets align each panorama
 // to a known doorway from the owner's pointer data. Adjust these for fine calibration.
 export const APARTMENT_MAPS = {
+  flat01: {
+    image: 'assets/plan/floor/typicalPlan/typicalFloorPlan_01.png',
+    width: 3000,
+    height: 2121,
+    crop: [1820, 350, 500, 430],
+    points: [
+      [2228, 555],
+      [2060, 590],
+      [2055, 490],
+      [1935, 662],
+      [2077, 662],
+    ],
+    headingTargets: [],
+  },
   "flat04": {
     "image": "assets/plan/floor/typicalPlan/typicalFloorPlan_01.png",
     "width": 3000,

@@ -66,9 +66,9 @@ export function LocationCallouts({ markers, categories, elements }) {
       const icon = Array.isArray(marker.category) ? 'pin'
         : categories.find(item => item.id === marker.category)?.icon ?? 'pin'
       return <button type="button" className="location-callouts__card" key={marker.title} aria-label={`Show details for ${name}`} aria-expanded={selected===marker.title} onClick={event=>{setTrigger(event.currentTarget);setSelected(marker.title)}} ref={node => attach(marker.title, 'label', node)}>
-        <NavIcon name={icon} /><span>{name}</span>{meta && <small>{meta}</small>}
+        <NavIcon name={icon} /><span>{name}</span>{marker.minutes ? <small>{marker.minutes} min</small> : meta && <small>{meta}</small>}
       </button>
     })}
-    {detail && <section className="location-detail" role="dialog" aria-label={detail.title} onKeyDown={event=>{if(event.key==='Escape') close()}}><button type="button" autoFocus onClick={close} aria-label="Close landmark details">Close</button><p className="eyebrow">{detail.category}</p><h2>{detail.title}</h2><p>{detail.description || 'A nearby connection to the project.'}</p></section>}
+    {detail && <section className="location-detail" role="dialog" aria-label={detail.title} onKeyDown={event=>{if(event.key==='Escape') close()}}><button type="button" autoFocus onClick={close} aria-label="Close landmark details">Close</button><p className="eyebrow">{categories.find(item => item.id === detail.category)?.label ?? detail.category}</p><h2>{detail.title}</h2><p>{detail.description || (detail.minutes ? detail.minutes + ' min' : '')}</p></section>}
   </div>
 }

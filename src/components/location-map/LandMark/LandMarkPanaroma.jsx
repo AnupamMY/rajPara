@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { LOCATION_CATEGORIES ,LOCATION_INTRO} from "../../../data/location"
+import { LOCATION_CATEGORIES, LOCATION_INTRO, LOCATION_LANDMARKS} from "../../../data/location"
 import { Suspense, useMemo ,useState} from "react"
 import * as THREE from 'three'
 import {
@@ -16,202 +16,8 @@ import { useEffect,useCallback } from "react"
 import { useRef } from "react"
 import { landmarkLabelLanes ,selectLandmarkLabels} from "./locationLabelLayout"
 import { LocationCallouts,LocationCalloutProjection } from "./LocationCallouts"
-import { attribute } from "three/src/nodes/TSL.js"
 
 const DEFAULT_IMAGE_URL = '/assets/location/Location.webp'
-
-
-const landmarks = [
-  {
-    "title": "MiraGaon Metro 5min",
-    "category": "Connectivity",
-    "description": "",
-    "position": [
-      -5.48,
-      -1.42,
-      49.62
-    ]
-  },
-  {
-    "title": "Kashimira Metro 2min",
-    "category": "Connectivity",
-    "description": "",
-    "position": [
-      48.75,
-      -10.6,
-      -1.59
-    ]
-  },
-  {
-    "title": "Western Express Highway 6min",
-    "category": "Connectivity",
-    "description": "",
-    "position": [
-      5.58,
-      -2.1,
-      49.57
-    ]
-  },
-  {
-    "title": "MiraRoad Station 7min",
-    "category": "Connectivity",
-    "description": "",
-    "position": [
-      -22.8,
-      -2.78,
-      -44.34
-    ]
-  },
-  {
-    "id": "575eff84-0bfd-44f9-bee6-dda72de680e5",
-    "title": "SunRise Hosiptal 3min",
-    "category": "hospitals",
-    "description": "",
-    "position": [
-      27.896,
-      -5.413,
-      39.919
-    ]
-  },
-  {
-    "id": "fdf17e09-efa5-4ad7-be66-d6660722d4ea",
-    "title": "Wockhardt Hospital 3min",
-    "category": "hospitals",
-    "description": "Wockhardt Hospital 3min",
-    "position": [
-      -20.833,
-      -2.288,
-      -44.292
-    ]
-  },
-  {
-    "id": "4c6d51cd-3287-431a-a256-3b23630d037c",
-    "title": "Lotuss Multispecialty Hospital 7min",
-    "category": "hospitals",
-    "description": "Lotuss Multispecialty Hospital 7min",
-    "position": [
-      42.264,
-      -0.048,
-      -24.795
-    ]
-  },
-  {
-    "id": "d9c62db5-df95-4d45-bfec-0ece22c119b2",
-    "title": "Vedant International High School And Junior College 10 min",
-    "category": "schools",
-    "description": "Vedant International High School And Junior College 10 min",
-    "position": [
-      21.939,
-      0.052,
-      43.814
-    ]
-  },
-  {
-    "id": "50d20c79-f192-4dba-980c-a283675a0e57",
-    "title": "GMS School & Jr.College 5 min",
-    "category": "schools",
-    "description": "GMS School & Jr.College 5 min",
-    "position": [
-      45.257,
-      -1.368,
-      -18.733
-    ]
-  },
-  {
-    "id": "639c9d20-9ad5-4375-a34a-8b81dd49b1df",
-    "title": "St Xavier's High School 5mins",
-    "category": "schools",
-    "description": "St Xavier's High School 5mins",
-    "position": [
-      -36.654,
-      -2.678,
-      32.408
-    ]
-  },
-  {
-    "title": "N. L. Dalmia High School 8min",
-    "category": "schools",
-    "description": "N. L. Dalmia High School",
-    "position": [
-      -26.39,
-      0,
-      42.4
-    ]
-  },
-  {
-    "title": "A.P. International School 10Mins",
-    "category": "schools",
-    "description": "A.P. International School",
-    "position": [
-      -13.34,
-      -1.94,
-      48.06
-    ]
-  },
-  {
-    "id": "83613a88-eecd-4fc2-8c34-4a68a81e945f",
-    "title": "Cordis Heart Institute Best EECP center 2min",
-    "category": "hospitals",
-    "description": "Cordis Heart Institute Best EECP center 2min",
-    "position": [
-      -5.173,
-      -7.479,
-      48.149
-    ]
-  },
-  {
-    "id": "c82ff853-0210-4e69-8dab-bb56daf7562d",
-    "title": "Zudio Store 3min",
-    "category": "lifestyle",
-    "description": "Zudio Store 3min",
-    "position": [
-      -28.343,
-      -3.705,
-      -39.799
-    ]
-  },
-  {
-    "title": " Bhaktivedanta Hospital 12mins",
-    "category": "hospitals",
-    "description": " Bhaktivedanta Hospital 12mins",
-    "position": [
-      -30.83,
-      -0.75,
-      39.27
-    ]
-  },
-  {
-    "title": "Thunga Hospital 12mins",
-    "category": "hospitals",
-    "description": "Thunga Hospital 12mins",
-    "position": [
-      26.64,
-      -1.88,
-      -42.17
-    ]
-  },
-  {
-    "title": " Maxus Mall 10mins",
-    "category": "lifestyle",
-    "description": " Maxus Mall 10mins",
-    "position": [
-      -11.37,
-      -2.57,
-      -48.53
-    ]
-  },
-  {
-    "id": "4044860e-39ed-4001-a831-f5b352b3dbd6",
-    "title": "Brand Factory 7min",
-    "category": "lifestyle",
-    "description": "Brand Factory 7min",
-    "position": [
-      19.775,
-      -1.297,
-      44.814
-    ]
-  }
-]
 
 function PanoramaRotation({ enabled }) {
   const controls = useThree(state => state.controls)
@@ -365,6 +171,11 @@ function PanoramaZoom(){
     return null
 }
 
+const FOCUS_EASE = 0.12
+const FOCUS_EPSILON = 0.001
+const FOCUS_MAX_FRAMES = 100
+const shortestAngle = angle => Math.atan2(Math.sin(angle), Math.cos(angle))
+
 function PanoramaFocus({target,onArrive}){
   const controls = useThree((state)=> state.controls)
   const frames = useRef(0)
@@ -395,7 +206,7 @@ function PanoramaFocus({target,onArrive}){
     scratch.spherical.setFromVector3(
       scratch.offset.copy(controls.object.position).sub(controls.target),
     )
-    const {radius,theta ,pi} = scratch.spherical
+    const {radius, theta, phi} = scratch.spherical
 
     const nextTheta = theta + shortestAngle(scratch.aim.theta - theta) * FOCUS_EASE
     const nextPhi = THREE.MathUtils.lerp(phi, scratch.aim.phi, FOCUS_EASE)
@@ -460,10 +271,10 @@ const ROTATION_UP = new THREE.Vector3(0, 1, 0)
 
 export default function LandMarkPanaroma({
     imageUrl = DEFAULT_IMAGE_URL,
-    landMarks : markerData = landmarks,
+    landMarks : markerData = LOCATION_LANDMARKS,
     categories = LOCATION_CATEGORIES,
     eyebrow = LOCATION_INTRO.eyebrow,
-    placementMode = false
+    placementMode = true
 }){
     
     const calloutElements = useRef(new Map());
@@ -475,7 +286,7 @@ export default function LandMarkPanaroma({
     const [panoramaReady, setPanoramaReady] = useState(false)
     const [loadingComplete, setLoadingComplete] = useState(false)
      const handlePanoramaReady = useCallback(() => setPanoramaReady(true), [])
-    const [category, setCategory] = useState('Connectivity')
+    const [category, setCategory] = useState(categories[0]?.id)
     const labelLanes = useMemo(() => landmarkLabelLanes(markerData), [markerData])
     const containerRef = useRef(null)
     const [detailsPortal, setDetailsPortal] = useState(null)
@@ -549,7 +360,6 @@ export default function LandMarkPanaroma({
                   maxAzimuthAngle={Infinity}
                 />
             </Canvas>
-
             <PanoramaLoader ready={panoramaReady} onComplete={finishLoading} />
             {loadingComplete && <LocationCallouts markers={mappedDots} categories={categories} elements={calloutElements} />}
 
@@ -558,6 +368,7 @@ export default function LandMarkPanaroma({
               categories={categories}
               value={category}
               onChange={changeCategory}
+              onFocusMarker={setFocusTarget}
               eyebrow={eyebrow}
             />}
 

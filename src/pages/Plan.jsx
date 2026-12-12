@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { plans, planGroups } from '../data/views'
 import { unitDetails, floorDetails, KEY_SLOTS } from '../data/unitDetails'
 import PlanViewer from '../components/plan/PlanViewer'

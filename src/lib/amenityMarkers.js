@@ -1,4 +1,4 @@
-export const OVERVIEW_STORAGE_KEY = 'rajpara-amenity-overview-v1';
+export const OVERVIEW_STORAGE_KEY = 'rajpara-amenity-overview-v2';
 export function validateOverviewMarkers(value, scenes) {
   if (!Array.isArray(value) || value.length > scenes.length) throw new Error('Choose an amenities overview pointer file.');
   const ids = new Set(scenes.map(scene => scene.id)), seen = new Set();

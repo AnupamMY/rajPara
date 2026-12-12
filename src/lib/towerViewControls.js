@@ -12,7 +12,7 @@ export function nextRadioValue(ids, current, key) {
 export function flatsByFloor(apartments) {
   const result = {};
   for (const apartment of apartments) {
-    (result[apartment.floorId] ??= []).push({ id: apartment.id, type: apartment.title.split('/')[0].trim(), flatNo: apartment.id.replace(/^flat/, '') });
+    (result[apartment.floorId] ??= []).push({ id: apartment.id, type: apartment.title.split('/')[0].trim(), flatNo: apartment.flatNo ?? apartment.id.replace(/^flat/, '') });
   }
   return result;
 }

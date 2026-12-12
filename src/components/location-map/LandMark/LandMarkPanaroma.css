@@ -1092,3 +1092,19 @@
     .location-callouts__card span { overflow: visible; text-overflow: clip; }
     .location-callouts__card small { font-size: 7px; padding-left: 7px; }
 }
+
+.landmark-legend .landmark-filter__label { white-space: normal; line-height: 1.4; }
+.landmark-places { list-style: none; margin: 0; padding: 0 14px 8px; }
+.landmark-places button, .landmark-places span {
+    display: block;
+    width: 100%;
+    padding: 7px 0;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.35;
+}
+.landmark-places button { cursor: pointer; }
+.landmark-places button:hover, .landmark-places button:focus-visible { text-decoration: underline; }
+.landmark-places span { color: var(--text-primary, #403a32); }

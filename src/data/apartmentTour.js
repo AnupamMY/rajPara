@@ -349,17 +349,60 @@ export const APARTMENT_TOURS = [
         ]
       }
     ]
-  }
+  },
+  {
+    id: 'flat01',
+    title: '1BHK / Flat 01',
+    floorId: '24',
+    flatRect: { x: [-12, 1], z: [-4.7, 4] },
+    rooms: [
+      ['Living Room', 'Living room'],
+      ['Living Passage', 'Living room passage'],
+      ['Kitchen', 'Kitchen'],
+      ['Master Bathroom', 'M_Toilet'],
+      ['Common Bathroom', 'Toilet'],
+    ].map(([name, file], index) => ({
+      id: 'flat01-' + index,
+      name,
+      image: 'assets/plan/Flatno1bhk/1BHK_Flat No 01_' + file + '.jpg',
+      yaw: 0,
+      links: [],
+    })),
+  },
+  {
+    id: 'flat05-3bhk',
+    flatNo: '05',
+    title: '3BHK / Flat 05',
+    floorId: '24',
+    flatRect: { x: [-27, -13], z: [-3, 11] },
+    // The available Flat 05 drawing is for the 2BHK only.
+    rooms: [
+      ['Living Room', 'Living Room_360 Cam', 78, [[1, -15, -20], [3, 141, -9]]],
+      ['Living Passage', 'Living Room_passage_360 Cam_01', -69, [[0, -65, -22], [2, -161, -12], [4, 82, -10], [5, 174, -10]]],
+      ['Kitchen', 'Kitchen_360 Cam', 0, [[1, 158, -16]]],
+      ['Master Bedroom 1', 'M_Bedroom_01_360 Cam', -20, [[0, 157, -12]]],
+      ['Master Bedroom 2', 'M_Bedroom_02_360 Cam', 15, [[1, -97, -12]]],
+      ["Kid's Bedroom", 'Kids Bedroom_360 Cam', 18, [[1, 179, -12]]],
+    ].map(([name, file, yaw, links], index, scenes) => ({
+      id: 'flat05-3bhk-' + index,
+      name,
+      image: 'assets/plan/3bhk/3BHK_Flat No 05_' + file + '.jpg',
+      yaw,
+      links: links.map(([to, yaw, pitch]) => ({ to, yaw, pitch, label: scenes[to][0] })),
+    })),
+  },
 ].map(flat => {
   const definition = APARTMENT_MAPS[flat.id];
   return {
     ...flat,
-    map: { ...definition, image: import.meta.env.BASE_URL + definition.image },
+    map: definition && { ...definition, image: import.meta.env.BASE_URL + definition.image },
     rooms: flat.rooms.map((room, index) => {
+      const image = import.meta.env.BASE_URL + room.image;
+      if (!definition) return { ...room, image };
       const target = definition.headingTargets[index];
       const anchor = room.links.find(link => link.to === target);
       return {
-        ...room, image: import.meta.env.BASE_URL + room.image,
+        ...room, image,
         cameraPosition: floorMapPosition(definition.points[index], definition.crop),
         radarHeadingOffset: anchor ? floorMapHeadingOffset(definition.points[index], definition.points[target], anchor.yaw) : 0,
       };

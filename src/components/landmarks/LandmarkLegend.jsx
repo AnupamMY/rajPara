@@ -5,6 +5,7 @@ export default function LandmarkLegend({
   categories = [],
   value = 'all',
   onChange,
+  onFocusMarker,
   eyebrow = 'LANDMARKS',
   title = null,
   intro = null,
@@ -47,6 +48,19 @@ export default function LandmarkLegend({
               >
                 <span className="landmark-filter__label">{item.label}</span>
               </button>
+              {open && onFocusMarker && (
+                <ul className="landmark-places">
+                  {markers.filter(marker => marker.category === item.id).map(marker => (
+                    <li key={marker.title}>
+                      {marker.position ? (
+                        <button type="button" onClick={() => onFocusMarker(marker)}>
+                          {marker.title}
+                        </button>
+                      ) : <span>{marker.title}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )
         })}

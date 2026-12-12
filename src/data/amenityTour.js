@@ -1,108 +1,20 @@
 export const AMENITY_OVERVIEW = import.meta.env.BASE_URL + 'assets/amenities/Podium-Floor-Cut.jpg';
-// Overview positions are initial visual estimates; use Place overview pointers to refine them.
-// Now 
-// Entrance locations are outside this podium drawing, so no overview dots are invented for them.
+// Overview positions are percentages of the podium image.
 const definitions = [
-  [
-    "amphitheatre",
-    "Amphitheatre",
-    "Amphitheater_360.jpg",
-    [
-      15,
-      26
-    ]
-  ],
-  [
-    "multipurpose-lawn",
-    "Multipurpose Lawn",
-    "Multipurpose Lawn_360.jpg",
-    [
-      35,
-      26
-    ]
-  ],
-  [
-    "party-lawn",
-    "Party Lawn with Seating",
-    "Party Lawn With Seatng_360.jpg",
-    [
-      85,
-      51
-    ]
-  ],
-  [
-    "kids-play",
-    "Kids Play Area",
-    "Kids Play Area_360.jpg",
-    [
-      68,
-      27
-    ]
-  ],
-  [
-    "pebbles-seating",
-    "Pebbles Seating",
-    "Pebbels Seating_360.jpg",
-    [
-      12,
-      47
-    ]
-  ],
-  [
-    "indoor-games",
-    "Indoor Games",
-    "Indoor game_360 Cam.jpg",
-    [
-      24,
-      50
-    ]
-  ],
-  [
-    "gym",
-    "Gym",
-    "Gym_360 Cam.jpg",
-    [
-      64,
-      54
-    ]
-  ],
-  [
-    "yoga-zumba",
-    "Yoga & Zumba",
-    "Yoga & Zumba_360 Cam.jpg",
-    [
-      77,
-      51
-    ]
-  ],
-  [
-    "creche",
-    "Creche",
-    "Creche area_360.jpg",
-    [
-     58.281,
-     36.25
-    ]
-  ],
-  [
-    "changing-room",
-    "Changing Room",
-    "Changing Room_360 Cam.jpg",
-    [
-      64.427,
-      34.213
-    ]
-  ],
-  [
-    "entrance-plaza",
-    "Entrance Plaza",
-    "Entrance Plaza_360.jpg",
-    [
-      42.604,
-      47.176
-    ]
-  ]
+  ['amphitheatre', 'Amphitheatre', 'Amphitheater_360.jpg', [18.8, 15.3]],
+  ['multipurpose-lawn', 'Multipurpose Lawn', 'Multipurpose Lawn_360.jpg', [28.5, 16]],
+  ['party-lawn', 'Party Lawn with Seating', 'Party Lawn With Seating_360.jpg', [85, 36.5]],
+  ['kids-play', 'Kids Play Area', 'Kids Play Area_360.jpg', [70, 15]],
+  ['pebbles-seating', 'Pebbles Seating', 'Pebbels Seating_360.jpg', [14.3, 31.5]],
+  ['indoor-games', 'Indoor Games', 'Indoor game_360 Cam.jpg', [24, 33.5]],
+  ['gym', 'Gym', 'Gym_360 Cam.jpg', [63, 34]],
+  ['yoga-zumba', 'Yoga & Zumba', 'Yoga & Zumba_360 Cam.jpg', [76, 36]],
+  ['creche', 'Creche', 'Creche area_360.jpg', [57, 17]],
+  ['changing-room', 'Changing Room', 'Changing Room_360 Cam.jpg', [47.8, 24]],
+  ['entrance-plaza', 'Entrance Plaza', 'Entrance Plaza_360.jpg', [44, 27.176]],
+  ['prayer-hall', 'Prayer Hall', 'Prayer Hall_360.jpg', [63.5, 18.5]],
 ];
+
 const panoramaLinks = {
   'amphitheatre': [
     { target: 'indoor-games', yaw: -100.565, pitch: -0.404 },
@@ -136,6 +48,7 @@ const panoramaLinks = {
     { target: 'kids-play', yaw: -2.631, pitch: -1.456 },
     { target: 'party-lawn', yaw: 79.783, pitch: -8.94 },
     { target: 'gym', yaw: -78.315, pitch: -5.644 },
+    { target: 'changing-room', yaw: -41.615, pitch: 0.385}
   ],
   'creche': [
     { target: 'kids-play', yaw: -63.446, pitch: -5.233 },
